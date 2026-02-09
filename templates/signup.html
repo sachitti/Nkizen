@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<meta name="author" content="">
+<title>Nkaizen Consulting Services</title>
+<link rel="shortcut icon" href="/images/favicon.ico">
+<link href="/css/login.css" rel="stylesheet" />
+<link href="/css/bootstrap.css" rel="stylesheet" />
+<link rel="stylesheet" href="/css/fonts.min.css"> 
+</head>
+<body>
+<div class="signin-wrapper">
+  <div class="signin-box">
+    <form id="signupForm">
+    <div class="row no-gutters effect2"> <br>
+      <div class="col-lg-12">
+        <div class="pull-left"> <img src="/images/nk-logo.png"  class="img-responsive"  alt=""/></div>
+        <div class="pull-right">
+          <h3>Signup account</h3>
+        </div>
+        <div class="clearfix"></div>
+        <div class="mb30"></div>
+        
+        <!-- Success/Error Message -->
+        <div id="message" style="display:none; padding:10px; margin-bottom:15px; border-radius:4px;"></div>
+        
+        <h4 class="text-info">Below all fields are Mandatory</h4>
+        <div class="mb30"></div>
+        
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">First Name</label>
+            <input type="text" name="firstName" id="firstName" class="form-control2" placeholder="Enter First Name" required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Last Name</label>
+            <input type="text" name="lastName" id="lastName" class="form-control2" placeholder="Enter Last Name" required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Pan No.</label>
+            <input type="text" name="panNo" id="panNo" class="form-control2" placeholder="Enter Pan No." required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">GST No.</label>
+            <input type="text" name="gstNo" id="gstNo" class="form-control2" placeholder="Enter GST No." required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Registration No.</label>
+            <input type="text" name="registrationNo" id="registrationNo" class="form-control2" placeholder="Enter Registration No." required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Licence Details</label>
+            <input type="text" name="licenceDetails" id="licenceDetails" class="form-control2" placeholder="Enter Licence Detail" required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">State </label>
+            <select class="form-control2" name="state" id="state" required>
+              <option value="" selected="">Select State</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Telengana">Telengana</option>
+              <option value="Kerala">Kerala</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Branch Name</label>
+            <select class="form-control2" name="branchName" id="branchName" required>
+              <option value="" selected="">Select Branch</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Bangalore">Bangalore</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Address Details</label>
+            <input type="text" name="addressDetails" id="addressDetails" class="form-control2" placeholder="Enter Address Details" required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Responsible Person</label>
+            <input type="text" name="responsiblePerson" id="responsiblePerson" class="form-control2" placeholder="Enter Responsible Person" required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Responsible Contact No.</label>
+            <input type="text" name="responsibleContact" id="responsibleContact" class="form-control2" placeholder="Enter Responsible Contact No." required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Responsible Email Id</label>
+            <input type="email" name="responsibleEmail" id="responsibleEmail" class="form-control2" placeholder="Enter Responsible Email Id" required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Office Email Id</label>
+            <input type="email" name="officeEmail" id="officeEmail" class="form-control2" placeholder="Enter Office Email Id" required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Office Contact No.</label>
+            <input type="text" name="officeContact" id="officeContact" class="form-control2" placeholder="Enter Office Contact No." required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Office Location</label>
+            <input type="text" name="officeLocation" id="officeLocation" class="form-control2" placeholder="Enter Office Location" required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Postal Code</label>
+            <input type="text" name="postalCode" id="postalCode" class="form-control2" placeholder="Enter Postal Code" required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">User Id (Auto-generated)</label>
+            <input type="text" name="userId" id="userId" class="form-control2" placeholder="Will be auto-generated" readonly style="background-color: #f5f5f5;">
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Password <span class="txt-red">*</span></label>
+            <input type="password" name="password" id="password" class="form-control2" placeholder="Enter password" required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group">
+            <label class="form-control-label">Confirm Password <span class="txt-red">*</span></label>
+            <input type="password" name="confirmPassword" id="confirmPassword" class="form-control2" placeholder="Confirm password" required>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+          <div class="form-group mt30">
+            <label><input type="checkbox" id="showPassword"> Show Password </label>
+          </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12 pull-right">
+          <div class="form-group">
+            <button type="submit" class="btn btn-block" id="submitBtn">CREATE ACCOUNT</button>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div class="form-group text-center">
+            <p>Already have an account? <a href="/login">Login here</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </form>
+    <p class="mgt15">&copy; 2021  Nkaizen Consulting Services </p>
+  </div>
+</div>
+
+<script>
+// Auto-generate User ID based on First Name and Last Name
+function generateUserId() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    
+    if (firstName && lastName) {
+        // Generate random 4-digit number
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        // Create User ID: NK + random number + FirstName + LastName
+        const userId = 'NK' + randomNum + firstName + lastName;
+        document.getElementById('userId').value = userId;
+    }
+}
+
+// Update User ID when First Name or Last Name changes
+document.getElementById('firstName').addEventListener('input', generateUserId);
+document.getElementById('lastName').addEventListener('input', generateUserId);
+
+// Show/Hide Password
+document.getElementById('showPassword').addEventListener('change', function() {
+    const passwordField = document.getElementById('password');
+    const confirmPasswordField = document.getElementById('confirmPassword');
+    const type = this.checked ? 'text' : 'password';
+    passwordField.type = type;
+    confirmPasswordField.type = type;
+});
+
+// Show message function
+function showMessage(text, type) {
+    const messageDiv = document.getElementById('message');
+    messageDiv.textContent = text;
+    messageDiv.style.display = 'block';
+    messageDiv.style.backgroundColor = type === 'success' ? '#d4edda' : '#f8d7da';
+    messageDiv.style.color = type === 'success' ? '#155724' : '#721c24';
+    messageDiv.style.border = type === 'success' ? '1px solid #c3e6cb' : '1px solid #f5c6cb';
+    
+    // Scroll to top to show message
+    window.scrollTo(0, 0);
+    
+    // Hide after 5 seconds
+    setTimeout(() => {
+        messageDiv.style.display = 'none';
+    }, 5000);
+}
+
+// Form submission
+document.getElementById('signupForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    
+    // Validate passwords match
+    if (password !== confirmPassword) {
+        showMessage('Passwords do not match!', 'error');
+        return;
+    }
+    
+    // Collect form data
+    const formData = {
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        panNo: document.getElementById('panNo').value,
+        gstNo: document.getElementById('gstNo').value,
+        registrationNo: document.getElementById('registrationNo').value,
+        licenceDetails: document.getElementById('licenceDetails').value,
+        state: document.getElementById('state').value,
+        branchName: document.getElementById('branchName').value,
+        addressDetails: document.getElementById('addressDetails').value,
+        responsiblePerson: document.getElementById('responsiblePerson').value,
+        responsibleContact: document.getElementById('responsibleContact').value,
+        responsibleEmail: document.getElementById('responsibleEmail').value,
+        officeEmail: document.getElementById('officeEmail').value,
+        officeContact: document.getElementById('officeContact').value,
+        officeLocation: document.getElementById('officeLocation').value,
+        postalCode: document.getElementById('postalCode').value,
+        userId: document.getElementById('userId').value,
+        password: password
+    };
+    
+    // Disable submit button
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'CREATING ACCOUNT...';
+    
+    try {
+        const response = await fetch('/api/signup', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showMessage('Account created successfully! User ID: ' + formData.userId, 'success');
+            // Reset form after 2 seconds
+            setTimeout(() => {
+                document.getElementById('signupForm').reset();
+                document.getElementById('userId').value = '';
+            }, 2000);
+        } else {
+            showMessage('Error: ' + data.message, 'error');
+        }
+    } catch (error) {
+        showMessage('Network error. Please try again.', 'error');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'CREATE ACCOUNT';
+    }
+});
+
+// Generate initial User ID on page load if names are filled
+window.addEventListener('load', generateUserId);
+</script>
+</body>
+</html>

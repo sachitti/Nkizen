@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>Nkaizen Consulting Services - Dashboard</title>
+<meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
+<link rel="shortcut icon" href="/images/favicon.ico">
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/layout.min.css">
+<link rel="stylesheet" href="/css/fonts.min.css">
+</head> 
+<body>
+<div class="wrapper">
+<!-- Header -->
+<div class="main-header"> 
+  <div class="logo-header" data-background-color="white"> 
+    <a href="/dashboard" class="logo"> 
+      <img src="/images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> 
+    </a>
+    <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation"> 
+      <span class="navbar-toggler-icon"> <i class="icon-menu"></i> </span> 
+    </button>
+    <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
+    <div class="nav-toggle">
+      <button class="btn btn-toggle toggle-sidebar"> <i class="icon-menu"></i> </button>
+    </div>
+  </div>  
+  <nav class="navbar navbar-header navbar-expand-lg" data-background-color="white">
+    <div class="container-fluid">
+      <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+        <li><span class="text-muted m-2" id="userDisplayName">Loading...</span> </li>
+        <li class="nav-item dropdown hidden-caret"> 
+          <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
+            <div class="avatar-sm"> <img src="/images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
+          </a>
+          <ul class="dropdown-menu dropdown-user animated fadeIn">
+            <div class="dropdown-user-scroll scrollbar-outer">
+              <li>
+                <div class="user-box">
+                  <div class="avatar-lg"><img src="/images/profile.png" alt="image profile" class="avatar-img rounded"></div>
+                  <div class="u-text">
+                    <h4 id="userName">User</h4>
+                    <p class="text-muted" id="userEmail">email@example.com</p>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a> 
+              </li>
+            </div>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<!-- Sidebar Menu -->
+<div class="sidebar sidebar-style-2">
+  <div class="sidebar-wrapper scrollbar scrollbar-inner">
+    <div class="sidebar-content">
+      <ul class="nav nav-primary">
+        <li class="nav-item active"><a href="/dashboard"><i class="fas fa-chart-line"></i>
+          <p>Dashboard</p>
+          </a> 
+        </li>
+        <li class="nav-item"> 
+          <a data-toggle="collapse" href="#base"> <i class="fa fa-users"></i>
+            <p>Employees</p>
+            <span class="caret"></span> 
+          </a>
+          <div class="collapse" id="base">
+            <ul class="nav nav-collapse">
+              <li><a href="/emp-details"><span class="sub-item">Employees Details</span></a></li>
+              <li><a href="/emp-salary"><span class="sub-item">Employee Salary Structure</span></a></li>
+              <li><a href="/attendance"><span class="sub-item">Attendance</span></a></li>
+              <li><a href="/loans"><span class="sub-item">Loans</span></a></li>
+              <li><a href="/payslip"><span class="sub-item">Payslip</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item"> 
+          <a data-toggle="collapse" href="#sidebarLayouts"> <i class="fa fa-user"></i>
+            <p>Clients</p>
+            <span class="caret"></span> 
+          </a>
+          <div class="collapse" id="sidebarLayouts">
+            <ul class="nav nav-collapse">
+              <li><a href="client-details.html"><span class="sub-item">Client Details</span></a></li>
+              <li><a href="contract.html"><span class="sub-item">Contracts</span></a></li>
+              <li><a href="license.html"><span class="sub-item">License</span></a></li>
+              <li><a href="client-attendance.html"><span class="sub-item">Attendance</span></a></li>
+              <li><a href="billing.html"><span class="sub-item">Billing</span></a></li>
+              <li><a href="receipt.html"><span class="sub-item">Receipts</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item"><a href="inventory.html"><i class="fa fa-list-alt"></i>
+          <p>Inventory</p>
+          </a> 
+        </li>
+        <li class="nav-item"> 
+          <a data-toggle="collapse" href="#tables"> <i class="fas fa-file-pdf"></i>
+            <p>Reports</p>
+            <span class="caret"></span> 
+          </a>
+          <div class="collapse" id="tables">
+            <ul class="nav nav-collapse">
+              <li><a href="emp-report.html"><span class="sub-item">Employee</span></a></li>
+              <li><a href="client-report.html"><span class="sub-item">Clients</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item"><a href="settings-branches.html"><i class="fa fa-building"></i>
+          <p>Branches</p>
+          </a> 
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Main Panel -->
+<div class="main-panel">
+  <div class="content">
+    <div class="page-inner mt--2">
+      <div class="panel-header">
+        <div class="page-header">
+          <h4 class="page-title">Dashboard</h4>
+        </div>
+      </div>
+      
+      <!-- Welcome Card -->
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header">
+              <h4 class="card-title">Welcome to Nkaizen Consulting Services</h4>
+            </div>
+            <div class="card-body">
+              <h5>Account Information</h5>
+              <table class="table table-bordered">
+                <tr>
+                  <th>User ID</th>
+                  <td id="infoUserId">-</td>
+                </tr>
+                <tr>
+                  <th>Name</th>
+                  <td id="infoName">-</td>
+                </tr>
+                <tr>
+                  <th>Office Email</th>
+                  <td id="infoEmail">-</td>
+                </tr>
+                <tr>
+                  <th>State</th>
+                  <td id="infoState">-</td>
+                </tr>
+                <tr>
+                  <th>Branch</th>
+                  <td id="infoBranch">-</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Quick Stats -->
+      <div class="row">
+        <div class="col-md-3">
+          <div class="card card-stats card-primary">
+            <div class="card-body">
+              <div class="row">
+                <div class="col-5">
+                  <div class="icon-big text-center">
+                    <i class="fa fa-users"></i>
+                  </div>
+                </div>
+                <div class="col-7 col-stats">
+                  <div class="numbers">
+                    <p class="card-category">Employees</p>
+                    <h4 class="card-title">0</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card card-stats card-info">
+            <div class="card-body">
+              <div class="row">
+                <div class="col-5">
+                  <div class="icon-big text-center">
+                    <i class="fa fa-user"></i>
+                  </div>
+                </div>
+                <div class="col-7 col-stats">
+                  <div class="numbers">
+                    <p class="card-category">Clients</p>
+                    <h4 class="card-title">0</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card card-stats card-success">
+            <div class="card-body">
+              <div class="row">
+                <div class="col-5">
+                  <div class="icon-big text-center">
+                    <i class="fa fa-file-invoice"></i>
+                  </div>
+                </div>
+                <div class="col-7 col-stats">
+                  <div class="numbers">
+                    <p class="card-category">Bills</p>
+                    <h4 class="card-title">0</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card card-stats card-warning">
+            <div class="card-body">
+              <div class="row">
+                <div class="col-5">
+                  <div class="icon-big text-center">
+                    <i class="fa fa-receipt"></i>
+                  </div>
+                </div>
+                <div class="col-7 col-stats">
+                  <div class="numbers">
+                    <p class="card-category">Receipts</p>
+                    <h4 class="card-title">0</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  
+  <footer class="footer">
+    <div class="container-fluid">
+      <div class="copyright ml-auto"> &copy; 2021 <a href="#">Nkaizen Consulting Services</a></div>
+    </div>
+  </footer>
+</div>
+</div>
+
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/jquery-ui.min.js"></script>
+<script src="/js/jquery.scrollbar.min.js"></script>
+<script src="/js/layout.min.js"></script>
+
+<script>
+// Check if user is logged in
+window.onload = function() {
+    const userStr = sessionStorage.getItem('user');
+    if (!userStr) {
+        window.location.href = '/login';
+        return;
+    }
+    
+    const user = JSON.parse(userStr);
+    
+    // Update header
+    document.getElementById('userDisplayName').textContent = user.first_name + ' ' + user.last_name;
+    document.getElementById('userName').textContent = user.first_name + ' ' + user.last_name;
+    document.getElementById('userEmail').textContent = user.office_email || 'N/A';
+    
+    // Update account info table
+    document.getElementById('infoUserId').textContent = user.user_id;
+    document.getElementById('infoName').textContent = user.first_name + ' ' + user.last_name;
+    document.getElementById('infoEmail').textContent = user.office_email || 'N/A';
+    document.getElementById('infoState').textContent = user.state || 'N/A';
+    document.getElementById('infoBranch').textContent = user.branch_name || 'N/A';
+};
+
+function logout() {
+    sessionStorage.removeItem('user');
+    window.location.href = '/login';
+}
+</script>
+</body>
+</html>
