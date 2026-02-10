@@ -419,6 +419,124 @@ def init_db():
         )
     ''')
     
+    # Employee Inventory table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS employee_inventory (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            transaction_id TEXT UNIQUE NOT NULL,
+            employee_id TEXT NOT NULL,
+            branch TEXT NOT NULL,
+            issue_date TEXT NOT NULL,
+            total_amount REAL DEFAULT 0,
+            status TEXT DEFAULT 'Issued',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (employee_id) REFERENCES employees(emp_id)
+        )
+    ''')
+    
+    # Employee Inventory Items table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS employee_inventory_items (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            transaction_id TEXT NOT NULL,
+            item_id TEXT NOT NULL,
+            item_name TEXT NOT NULL,
+            quantity INTEGER NOT NULL,
+            price REAL NOT NULL,
+            total_amount REAL NOT NULL,
+            FOREIGN KEY (transaction_id) REFERENCES employee_inventory(transaction_id)
+        )
+    ''')
+    
+    # Purchase Orders (PO) table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS purchase_orders (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            po_no TEXT UNIQUE NOT NULL,
+            vendor_id TEXT,
+            vendor_name TEXT,
+            po_date TEXT,
+            delivery_date TEXT,
+            total_amount REAL DEFAULT 0,
+            status TEXT DEFAULT 'Pending',
+            remarks TEXT,
+            created_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
+    
+    # PO Items table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS po_items (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            po_no TEXT NOT NULL,
+            item_id TEXT NOT NULL,
+            item_name TEXT NOT NULL,
+            quantity INTEGER NOT NULL,
+            price REAL NOT NULL,
+            total_amount REAL NOT NULL,
+            FOREIGN KEY (po_no) REFERENCES purchase_orders(po_no)
+        )
+    ''')
+    
+    # Inflow/GRN (Goods Receipt Note) table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS inventory_inflow (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            inflow_id TEXT UNIQUE NOT NULL,
+            manual_inflow_id TEXT,
+            po_no TEXT,
+            inflow_date TEXT NOT NULL,
+            received_quantity INTEGER DEFAULT 0,
+            total_amount REAL DEFAULT 0,
+            status TEXT DEFAULT 'Received',
+            remarks TEXT,
+            created_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (po_no) REFERENCES purchase_orders(po_no)
+        )
+    ''')
+    
+    # Inflow Items table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS inflow_items (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            inflow_id TEXT NOT NULL,
+            item_id TEXT NOT NULL,
+            item_name TEXT NOT NULL,
+            quantity INTEGER NOT NULL,
+            price REAL NOT NULL,
+            total_amount REAL NOT NULL,
+            FOREIGN KEY (inflow_id) REFERENCES inventory_inflow(inflow_id)
+        )
+    ''')
+    
+    # Vendors table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS vendors (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            vendor_id TEXT UNIQUE NOT NULL,
+            vendor_name TEXT NOT NULL,
+            contact_person TEXT,
+            phone TEXT,
+            email TEXT,
+            address TEXT,
+            gstin TEXT,
+            status TEXT DEFAULT 'Active',
+            created_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
+    
+    # Branches table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS branches (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            branch_name TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
+    
     conn.commit()
     conn.close()
     print("✓ Database initialized")
@@ -2314,6 +2432,1160 @@ def delete_inventory_item(item_id):
         return jsonify({'success': True, 'message': 'Item deleted successfully'})
     except Exception as e:
         return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/inventory/branch-report')
+def inventory_branch_report():
+    """Serve branch inventory report page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('inv-branch.html', user=user_data)
+
+@app.route('/api/inventory/branch-report', methods=['GET'])
+def get_branch_inventory_report():
+    """Get branch inventory report data"""
+    try:
+        from_date = request.args.get('from_date')
+        to_date = request.args.get('to_date')
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Get all inventory items created within date range
+        query = '''
+            SELECT item_id, item_name, brand, category, hsn_number, 
+                   unit, status, created_at,
+                   0 as quantity
+            FROM inventory_items
+            WHERE 1=1
+        '''
+        params = []
+        
+        if from_date:
+            query += ' AND DATE(created_at) >= ?'
+            params.append(from_date)
+        if to_date:
+            query += ' AND DATE(created_at) <= ?'
+            params.append(to_date)
+            
+        query += ' ORDER BY created_at DESC'
+        
+        cursor.execute(query, params)
+        items = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        
+        return jsonify({'success': True, 'items': items, 'total': len(items)})
+    
+    except Exception as e:
+        print(f"Error in branch report: {str(e)}")
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/inventory/branch-issue')
+def inventory_branch_issue():
+    """Serve branch resource issue page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('inv-branchres.html', user=user_data)
+
+@app.route('/api/inventory/branch-issue', methods=['POST'])
+def save_branch_resource_issue():
+    """Save branch resource issue"""
+    try:
+        data = request.json
+        print(f"Received branch issue data: {data}")
+        
+        branch = data.get('branch')
+        lr_number = data.get('lr_number', '')
+        items = data.get('items', [])
+        created_by = data.get('created_by', 'system')
+        
+        if not branch or not items:
+            return jsonify({'success': False, 'message': 'Branch and items are required'}), 400
+        
+        # Generate transaction ID
+        import random
+        transaction_id = f"BRI{random.randint(1000, 9999)}"
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Create branch_resource_issue table if not exists
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS branch_resource_issue (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                transaction_id TEXT UNIQUE NOT NULL,
+                branch TEXT NOT NULL,
+                lr_number TEXT,
+                total_amount REAL DEFAULT 0,
+                created_by TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ''')
+        
+        # Create branch_resource_issue_items table if not exists
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS branch_resource_issue_items (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                transaction_id TEXT NOT NULL,
+                item_id TEXT NOT NULL,
+                item_name TEXT,
+                quantity REAL NOT NULL,
+                price REAL NOT NULL,
+                total_amount REAL NOT NULL,
+                FOREIGN KEY (transaction_id) REFERENCES branch_resource_issue(transaction_id)
+            )
+        ''')
+        
+        # Calculate total amount
+        total_amount = sum(item['total_amount'] for item in items)
+        
+        # Insert main record
+        cursor.execute('''
+            INSERT INTO branch_resource_issue (
+                transaction_id, branch, lr_number, total_amount, created_by
+            ) VALUES (?, ?, ?, ?, ?)
+        ''', (transaction_id, branch, lr_number, total_amount, created_by))
+        
+        # Insert items
+        for item in items:
+            cursor.execute('''
+                INSERT INTO branch_resource_issue_items (
+                    transaction_id, item_id, item_name, quantity, price, total_amount
+                ) VALUES (?, ?, ?, ?, ?, ?)
+            ''', (
+                transaction_id, item['item_id'], item['item_name'],
+                item['quantity'], item['price'], item['total_amount']
+            ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Branch resource issue saved successfully',
+            'transaction_id': transaction_id
+        })
+    
+    except Exception as e:
+        print(f"Error saving branch issue: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/inventory/branch-issue', methods=['GET'])
+def get_branch_issues():
+    """Get branch issues by branch"""
+    try:
+        branch = request.args.get('branch')
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        query = 'SELECT * FROM branch_resource_issue WHERE 1=1'
+        params = []
+        
+        if branch:
+            query += ' AND branch = ?'
+            params.append(branch)
+            
+        query += ' ORDER BY created_at DESC'
+        
+        cursor.execute(query, params)
+        issues = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        
+        return jsonify({'success': True, 'issues': issues})
+    
+    except Exception as e:
+        print(f"Error getting branch issues: {str(e)}")
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/inventory/branch-issue/<transaction_id>', methods=['GET'])
+def get_branch_issue_details(transaction_id):
+    """Get branch issue details with items"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        cursor.execute('SELECT * FROM branch_resource_issue_items WHERE transaction_id = ?', (transaction_id,))
+        items = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        
+        return jsonify({'success': True, 'items': items})
+    
+    except Exception as e:
+        print(f"Error getting issue details: {str(e)}")
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/inventory/branch-return')
+def inventory_branch_return():
+    """Serve branch resource return page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('inv-branchres-return.html', user=user_data)
+
+@app.route('/api/inventory/branch-return', methods=['POST'])
+def save_branch_resource_return():
+    """Save branch resource return"""
+    try:
+        data = request.json
+        print(f"Received branch return data: {data}")
+        
+        branch = data.get('branch')
+        issue_transaction_id = data.get('issue_transaction_id')
+        items = data.get('items', [])
+        created_by = data.get('created_by', 'system')
+        
+        if not branch or not issue_transaction_id or not items:
+            return jsonify({'success': False, 'message': 'Branch, issue transaction ID, and items are required'}), 400
+        
+        # Generate return transaction ID
+        import random
+        return_transaction_id = f"BRR{random.randint(1000, 9999)}"
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Create branch_resource_return table if not exists
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS branch_resource_return (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                return_transaction_id TEXT UNIQUE NOT NULL,
+                issue_transaction_id TEXT NOT NULL,
+                branch TEXT NOT NULL,
+                total_amount REAL DEFAULT 0,
+                created_by TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ''')
+        
+        # Create branch_resource_return_items table if not exists
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS branch_resource_return_items (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                return_transaction_id TEXT NOT NULL,
+                item_id TEXT NOT NULL,
+                item_name TEXT,
+                issued_quantity REAL NOT NULL,
+                return_quantity REAL NOT NULL,
+                price REAL NOT NULL,
+                total_amount REAL NOT NULL,
+                FOREIGN KEY (return_transaction_id) REFERENCES branch_resource_return(return_transaction_id)
+            )
+        ''')
+        
+        # Calculate total amount
+        total_amount = sum(item['total_amount'] for item in items)
+        
+        # Insert main record
+        cursor.execute('''
+            INSERT INTO branch_resource_return (
+                return_transaction_id, issue_transaction_id, branch, total_amount, created_by
+            ) VALUES (?, ?, ?, ?, ?)
+        ''', (return_transaction_id, issue_transaction_id, branch, total_amount, created_by))
+        
+        # Insert items
+        for item in items:
+            cursor.execute('''
+                INSERT INTO branch_resource_return_items (
+                    return_transaction_id, item_id, item_name, issued_quantity, 
+                    return_quantity, price, total_amount
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            ''', (
+                return_transaction_id, item['item_id'], item['item_name'],
+                item['issued_quantity'], item['return_quantity'],
+                item['price'], item['total_amount']
+            ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Branch resource return saved successfully',
+            'return_transaction_id': return_transaction_id
+        })
+    
+    except Exception as e:
+        print(f"Error saving branch return: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+@app.route('/inventory/emp-report')
+def inventory_emp_report():
+    """Serve employee inventory report page"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    
+    return render_template('inv-emp-report.html', user=user_data)
+
+
+@app.route('/api/inventory/emp-report', methods=['GET'])
+def get_emp_inventory_report():
+    """Get employee inventory report data by branch and date range"""
+    try:
+        branch = request.args.get('branch')
+        from_date = request.args.get('from_date')
+        to_date = request.args.get('to_date')
+        
+        if not all([branch, from_date, to_date]):
+            return jsonify({'success': False, 'message': 'Branch and date range are required'}), 400
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Get employee inventory data for the branch and date range
+        cursor.execute('''
+            SELECT 
+                ei.id,
+                ei.transaction_id,
+                ei.employee_id,
+                e.first_name || ' ' || e.last_name as employee_name,
+                ei.branch,
+                ei.issue_date,
+                ei.total_amount,
+                ei.status,
+                ei.created_at
+            FROM employee_inventory ei
+            LEFT JOIN employees e ON ei.employee_id = e.employee_id
+            WHERE ei.branch = ? 
+            AND DATE(ei.issue_date) BETWEEN DATE(?) AND DATE(?)
+            ORDER BY ei.issue_date DESC, ei.transaction_id DESC
+        ''', (branch, from_date, to_date))
+        
+        reports = []
+        for row in cursor.fetchall():
+            # Get items for this transaction
+            cursor.execute('''
+                SELECT 
+                    item_id,
+                    item_name,
+                    quantity,
+                    price,
+                    total_amount
+                FROM employee_inventory_items
+                WHERE transaction_id = ?
+            ''', (row['transaction_id'],))
+            
+            items = []
+            for item_row in cursor.fetchall():
+                items.append({
+                    'item_id': item_row['item_id'],
+                    'item_name': item_row['item_name'],
+                    'quantity': item_row['quantity'],
+                    'price': item_row['price'],
+                    'total_amount': item_row['total_amount']
+                })
+            
+            reports.append({
+                'id': row['id'],
+                'transaction_id': row['transaction_id'],
+                'employee_id': row['employee_id'],
+                'employee_name': row['employee_name'],
+                'branch': row['branch'],
+                'issue_date': row['issue_date'],
+                'total_amount': row['total_amount'],
+                'status': row['status'],
+                'created_at': row['created_at'],
+                'items': items
+            })
+        
+        conn.close()
+        
+        return jsonify({
+            'success': True,
+            'data': reports
+        })
+    
+    except Exception as e:
+        print(f"Error fetching employee inventory report: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+@app.route('/api/inventory/emp-report', methods=['POST'])
+def save_emp_inventory_report():
+    """Save employee inventory allocation"""
+    try:
+        data = request.json
+        
+        branch = data.get('branch')
+        employee_id = data.get('employee_id')
+        issue_date = data.get('issue_date')
+        items = data.get('items', [])
+        
+        if not all([branch, employee_id, issue_date]):
+            return jsonify({'success': False, 'message': 'Branch, employee, and date are required'}), 400
+        
+        if not items:
+            return jsonify({'success': False, 'message': 'At least one item is required'}), 400
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Generate transaction ID
+        cursor.execute('SELECT COUNT(*) as count FROM employee_inventory')
+        count = cursor.fetchone()['count']
+        transaction_id = f'EI{str(count + 1).zfill(4)}'
+        
+        # Calculate total amount
+        total_amount = sum(float(item['total_amount']) for item in items)
+        
+        # Insert main record
+        cursor.execute('''
+            INSERT INTO employee_inventory 
+            (transaction_id, employee_id, branch, issue_date, total_amount, status, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        ''', (transaction_id, employee_id, branch, issue_date, total_amount, 'Issued', datetime.now().isoformat()))
+        
+        # Insert items
+        for item in items:
+            cursor.execute('''
+                INSERT INTO employee_inventory_items
+                (transaction_id, item_id, item_name, quantity, price, total_amount)
+                VALUES (?, ?, ?, ?, ?, ?)
+            ''', (
+                transaction_id,
+                item['item_id'],
+                item['item_name'],
+                item['quantity'],
+                item['price'],
+                item['total_amount']
+            ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Employee inventory allocation saved successfully',
+            'transaction_id': transaction_id
+        })
+    
+    except Exception as e:
+        print(f"Error saving employee inventory: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+@app.route('/inventory/emp-allocation')
+def inventory_emp_allocation():
+    """Serve employee resource allocation page"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    
+    return render_template('inv-emp-allocation.html', user=user_data)
+
+
+@app.route('/inventory/add-inflow')
+def inventory_add_inflow():
+    """Serve add inflow details page"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    
+    return render_template('inv-add-inflow.html', user=user_data)
+
+
+@app.route('/api/purchase-orders', methods=['GET'])
+def get_purchase_orders():
+    """Get all purchase orders"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        cursor.execute('''
+            SELECT po_no, vendor_name, po_date, total_amount, status
+            FROM purchase_orders
+            WHERE status != 'Cancelled'
+            ORDER BY created_at DESC
+        ''')
+        
+        pos = []
+        for row in cursor.fetchall():
+            pos.append({
+                'po_no': row['po_no'],
+                'vendor_name': row['vendor_name'],
+                'po_date': row['po_date'],
+                'total_amount': row['total_amount'],
+                'status': row['status']
+            })
+        
+        conn.close()
+        
+        return jsonify({
+            'success': True,
+            'data': pos
+        })
+    
+    except Exception as e:
+        print(f"Error fetching purchase orders: {str(e)}")
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+@app.route('/api/purchase-orders/<po_no>', methods=['GET'])
+def get_purchase_order_details(po_no):
+    """Get purchase order details with items"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Get PO header
+        cursor.execute('''
+            SELECT * FROM purchase_orders WHERE po_no = ?
+        ''', (po_no,))
+        
+        po_row = cursor.fetchone()
+        if not po_row:
+            return jsonify({'success': False, 'message': 'PO not found'}), 404
+        
+        # Get PO items
+        cursor.execute('''
+            SELECT * FROM po_items WHERE po_no = ?
+        ''', (po_no,))
+        
+        items = []
+        for item_row in cursor.fetchall():
+            items.append({
+                'item_id': item_row['item_id'],
+                'item_name': item_row['item_name'],
+                'quantity': item_row['quantity'],
+                'price': item_row['price'],
+                'total_amount': item_row['total_amount']
+            })
+        
+        conn.close()
+        
+        return jsonify({
+            'success': True,
+            'po': {
+                'po_no': po_row['po_no'],
+                'vendor_id': po_row['vendor_id'],
+                'vendor_name': po_row['vendor_name'],
+                'po_date': po_row['po_date'],
+                'delivery_date': po_row['delivery_date'],
+                'total_amount': po_row['total_amount'],
+                'status': po_row['status'],
+                'remarks': po_row['remarks']
+            },
+            'items': items
+        })
+    
+    except Exception as e:
+        print(f"Error fetching PO details: {str(e)}")
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+@app.route('/api/inventory/inflow', methods=['POST'])
+def save_inflow():
+    """Save inventory inflow/GRN"""
+    try:
+        data = request.json
+        
+        po_no = data.get('po_no')
+        manual_inflow_id = data.get('manual_inflow_id')
+        inflow_date = data.get('inflow_date')
+        items = data.get('items', [])
+        remarks = data.get('remarks', '')
+        
+        if not inflow_date:
+            return jsonify({'success': False, 'message': 'Inflow date is required'}), 400
+        
+        if not items:
+            return jsonify({'success': False, 'message': 'At least one item is required'}), 400
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Generate inflow ID
+        cursor.execute('SELECT COUNT(*) as count FROM inventory_inflow')
+        count = cursor.fetchone()['count']
+        inflow_id = f'GRN{str(count + 1).zfill(4)}'
+        
+        # Calculate totals
+        total_quantity = sum(int(item['quantity']) for item in items)
+        total_amount = sum(float(item['total_amount']) for item in items)
+        
+        # Insert inflow record
+        cursor.execute('''
+            INSERT INTO inventory_inflow 
+            (inflow_id, manual_inflow_id, po_no, inflow_date, received_quantity, total_amount, status, remarks, created_by, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            inflow_id,
+            manual_inflow_id,
+            po_no,
+            inflow_date,
+            total_quantity,
+            total_amount,
+            'Received',
+            remarks,
+            session.get('user_id', ''),
+            datetime.now().isoformat()
+        ))
+        
+        # Insert inflow items
+        for item in items:
+            cursor.execute('''
+                INSERT INTO inflow_items
+                (inflow_id, item_id, item_name, quantity, price, total_amount)
+                VALUES (?, ?, ?, ?, ?, ?)
+            ''', (
+                inflow_id,
+                item['item_id'],
+                item['item_name'],
+                item['quantity'],
+                item['price'],
+                item['total_amount']
+            ))
+        
+        # Update PO status if linked
+        if po_no:
+            cursor.execute('''
+                UPDATE purchase_orders 
+                SET status = 'Received' 
+                WHERE po_no = ?
+            ''', (po_no,))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Inflow saved successfully',
+            'inflow_id': inflow_id
+        })
+    
+    except Exception as e:
+        print(f"Error saving inflow: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+@app.route('/inventory/modify-po')
+def inventory_modify_po():
+    """Serve modify PO details page"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    
+    return render_template('inv-modify-po.html', user=user_data)
+
+
+@app.route('/api/purchase-orders/<po_no>', methods=['PUT'])
+def update_purchase_order(po_no):
+    """Update purchase order"""
+    try:
+        data = request.json
+        
+        vendor_id = data.get('vendor_id')
+        vendor_name = data.get('vendor_name')
+        po_date = data.get('po_date')
+        delivery_date = data.get('delivery_date')
+        remarks = data.get('remarks')
+        items = data.get('items', [])
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Check if PO exists
+        cursor.execute('SELECT id FROM purchase_orders WHERE po_no = ?', (po_no,))
+        if not cursor.fetchone():
+            return jsonify({'success': False, 'message': 'PO not found'}), 404
+        
+        # Calculate total amount
+        total_amount = sum(float(item['total_amount']) for item in items) if items else 0
+        
+        # Update PO header
+        cursor.execute('''
+            UPDATE purchase_orders 
+            SET vendor_id = ?, vendor_name = ?, po_date = ?, delivery_date = ?, 
+                total_amount = ?, remarks = ?
+            WHERE po_no = ?
+        ''', (vendor_id, vendor_name, po_date, delivery_date, total_amount, remarks, po_no))
+        
+        # Delete existing items
+        cursor.execute('DELETE FROM po_items WHERE po_no = ?', (po_no,))
+        
+        # Insert updated items
+        for item in items:
+            cursor.execute('''
+                INSERT INTO po_items
+                (po_no, item_id, item_name, quantity, price, total_amount)
+                VALUES (?, ?, ?, ?, ?, ?)
+            ''', (
+                po_no,
+                item['item_id'],
+                item['item_name'],
+                item['quantity'],
+                item['price'],
+                item['total_amount']
+            ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({
+            'success': True,
+            'message': 'PO updated successfully'
+        })
+    
+    except Exception as e:
+        print(f"Error updating PO: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+@app.route('/api/vendors', methods=['GET'])
+def get_vendors():
+    """Get all vendors"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        cursor.execute('''
+            SELECT vendor_id, vendor_name, contact_person, phone, email
+            FROM vendors
+            WHERE status = 'Active'
+            ORDER BY vendor_name
+        ''')
+        
+        vendors = []
+        for row in cursor.fetchall():
+            vendors.append({
+                'vendor_id': row['vendor_id'],
+                'vendor_name': row['vendor_name'],
+                'contact_person': row['contact_person'],
+                'phone': row['phone'],
+                'email': row['email']
+            })
+        
+        conn.close()
+        
+        return jsonify({
+            'success': True,
+            'data': vendors
+        })
+    
+    except Exception as e:
+        print(f"Error fetching vendors: {str(e)}")
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+@app.route('/inventory/add-po')
+def inventory_add_po():
+    """Serve add PO details page"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    
+    return render_template('inv-add-po.html', user=user_data)
+
+
+@app.route('/api/purchase-orders', methods=['POST'])
+def create_purchase_order():
+    """Create new purchase order"""
+    try:
+        data = request.json
+        
+        vendor_id = data.get('vendor_id')
+        vendor_name = data.get('vendor_name')
+        po_date = data.get('po_date')
+        delivery_date = data.get('delivery_date')
+        remarks = data.get('remarks')
+        items = data.get('items', [])
+        
+        if not all([vendor_id, po_date]):
+            return jsonify({'success': False, 'message': 'Vendor and PO date are required'}), 400
+        
+        if not items:
+            return jsonify({'success': False, 'message': 'At least one item is required'}), 400
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Generate PO number
+        cursor.execute('SELECT COUNT(*) as count FROM purchase_orders')
+        count = cursor.fetchone()['count']
+        po_no = f'PO{str(count + 1).zfill(4)}'
+        
+        # Calculate total amount
+        total_amount = sum(float(item['total_amount']) for item in items)
+        
+        # Insert PO header
+        cursor.execute('''
+            INSERT INTO purchase_orders 
+            (po_no, vendor_id, vendor_name, po_date, delivery_date, total_amount, status, remarks, created_by, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            po_no,
+            vendor_id,
+            vendor_name,
+            po_date,
+            delivery_date,
+            total_amount,
+            'Pending',
+            remarks,
+            session.get('user_id', ''),
+            datetime.now().isoformat()
+        ))
+        
+        # Insert PO items
+        for item in items:
+            cursor.execute('''
+                INSERT INTO po_items
+                (po_no, item_id, item_name, quantity, price, total_amount)
+                VALUES (?, ?, ?, ?, ?, ?)
+            ''', (
+                po_no,
+                item['item_id'],
+                item['item_name'],
+                item['quantity'],
+                item['price'],
+                item['total_amount']
+            ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({
+            'success': True,
+            'message': 'PO created successfully',
+            'po_no': po_no
+        })
+    
+    except Exception as e:
+        print(f"Error creating PO: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+@app.route('/inventory/add-vendor')
+def inventory_add_vendor():
+    """Serve add vendor page"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    
+    return render_template('inv-add-vendor.html', user=user_data)
+
+
+@app.route('/api/vendors', methods=['POST'])
+def create_vendor():
+    """Create new vendor"""
+    try:
+        data = request.json
+        
+        vendor_name = data.get('vendor_name')
+        contact_person = data.get('contact_person')
+        phone = data.get('phone')
+        email = data.get('email')
+        address = data.get('address')
+        gstin = data.get('gstin')
+        
+        if not vendor_name:
+            return jsonify({'success': False, 'message': 'Vendor name is required'}), 400
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Generate vendor ID
+        cursor.execute('SELECT COUNT(*) as count FROM vendors')
+        count = cursor.fetchone()['count']
+        vendor_id = f'VD{str(count + 1).zfill(4)}'
+        
+        # Insert vendor
+        cursor.execute('''
+            INSERT INTO vendors 
+            (vendor_id, vendor_name, contact_person, phone, email, address, gstin, status, created_by, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            vendor_id,
+            vendor_name,
+            contact_person,
+            phone,
+            email,
+            address,
+            gstin,
+            'Active',
+            session.get('user_id', ''),
+            datetime.now().isoformat()
+        ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Vendor created successfully',
+            'vendor_id': vendor_id
+        })
+    
+    except Exception as e:
+        print(f"Error creating vendor: {str(e)}")
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+# ==================== REMAINING INVENTORY ROUTES ====================
+
+@app.route('/inventory/itemwise-report')
+def inventory_itemwise_report():
+    """Item wise employee inventory report"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-itemwise.html', user=user_data)
+
+@app.route('/inventory/modify-inflow')
+def inventory_modify_inflow():
+    """Modify inflow details"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-modifyinflow.html', user=user_data)
+
+@app.route('/inventory/modify-vendor')
+def inventory_modify_vendor():
+    """Modify vendor details"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-modify-vendor.html', user=user_data)
+
+@app.route('/inventory/modify-item')
+def inventory_modify_item():
+    """Modify item details"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-modifyitem.html', user=user_data)
+
+@app.route('/inventory/po-inflow-report')
+def inventory_po_inflow_report():
+    """PO/Inflow details report"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-poinflow.html', user=user_data)
+
+@app.route('/inventory/po-print')
+def inventory_po_print():
+    """PO print"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-po-print.html', user=user_data)
+
+@app.route('/inventory/po-report')
+def inventory_po_report():
+    """PO report"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-po-report.html', user=user_data)
+
+@app.route('/inventory/stock-consumption')
+def inventory_stock_consumption():
+    """Stock consumption report"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-stock-con.html', user=user_data)
+
+@app.route('/inventory/stock-list')
+def inventory_stock_list():
+    """Stock list"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-stock-list.html', user=user_data)
+
+@app.route('/inventory/resource-return-emp')
+def inventory_resource_return_emp():
+    """Resource return employee"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-res-return.html', user=user_data)
+
+@app.route('/inventory/uniform-issued')
+def inventory_uniform_issued():
+    """Uniform issued details"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-uniform-item.html', user=user_data)
+
+@app.route('/inventory/uniform-pdf')
+def inventory_uniform_pdf():
+    """Uniform PDF"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {'first_name': session.get('first_name', ''), 'last_name': session.get('last_name', ''), 'email': session.get('email', ''), 'role': session.get('role', 'User')}
+    return render_template('inv-uniform-pdf.html', user=user_data)
+
+
+# ==================== REPORTS MODULE ====================
+
+@app.route('/emp-report')
+def employee_report():
+    """Employee reports dashboard"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('emp-report.html', user=user_data)
+
+@app.route('/client-report')
+def client_report():
+    """Client reports dashboard"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('client-report.html', user=user_data)
+
+@app.route('/reports/<report_name>')
+def report_page(report_name):
+    """Generic route for all report pages"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template(f'{report_name}.html', user=user_data)
+
+@app.route('/settings-branches', methods=['GET', 'POST'])
+def settings_branches():
+    """Branches settings page"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    
+    conn = get_db()
+    cursor = conn.cursor()
+    
+    if request.method == 'POST':
+        branch_name = request.form.get('Txt_Branch', '').strip()
+        if branch_name:
+            try:
+                cursor.execute("INSERT INTO branches (branch_name) VALUES (?)", (branch_name,))
+                conn.commit()
+            except Exception as e:
+                print(f"Error adding branch: {e}")
+    
+    # Fetch all branches
+    cursor.execute("SELECT id, branch_name FROM branches ORDER BY id")
+    branches = cursor.fetchall()
+    conn.close()
+    
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('settings-branches.html', user=user_data, branches=branches)
+
+@app.route('/profile')
+def profile():
+    """User profile page"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('profile.html', user=user_data)
+
+@app.route('/companyinfo')
+def companyinfo():
+    """Company info page"""
+    if 'user_id' not in session:
+        return redirect('/login')
+    
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM users WHERE user_id = ?", (session.get('user_id'),))
+    company = cursor.fetchone()
+    conn.close()
+    
+    user_data = {
+        'first_name': session.get('first_name', ''),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('companyinfo.html', user=user_data, company=company)
+    return render_template('settings-branches.html', user=user_data)
 
 
 if __name__ == '__main__':

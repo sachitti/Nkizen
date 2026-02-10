@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>Nkaizen Consulting Services - Add PO</title>
+<meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
+<link rel="shortcut icon" href="/images/favicon.ico">
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/layout.min.css">
+<link rel="stylesheet" href="/css/fonts.min.css">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="wrapper">
+  <div class="main-header">
+    <div class="logo-header" data-background-color="white"> 
+      <a href="/dashboard" class="logo"> 
+        <img src="/images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> 
+      </a>
+      <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation"> 
+        <span class="navbar-toggler-icon"> <i class="icon-menu"></i> </span> 
+      </button>
+      <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
+      <div class="nav-toggle">
+        <button class="btn btn-toggle toggle-sidebar"> <i class="icon-menu"></i> </button>
+      </div>
+    </div>
+    <nav class="navbar navbar-header navbar-expand-lg" data-background-color="white">
+      <div class="container-fluid">
+        <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+          <li><span class="text-muted m-2">{{ user.first_name }} {{ user.last_name }}, {{ user.role }}</span></li>
+          <li class="nav-item dropdown hidden-caret"> 
+            <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
+              <div class="avatar-sm"> <img src="/images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
+            </a>
+            <ul class="dropdown-menu dropdown-user animated fadeIn">
+              <div class="dropdown-user-scroll scrollbar-outer">
+                <li>
+                  <div class="user-box">
+                    <div class="avatar-lg"><img src="/images/profile.png" alt="image profile" class="avatar-img rounded"></div>
+                    <div class="u-text">
+                      <h4>{{ user.first_name }}</h4>
+                      <p class="text-muted">{{ user.email }}</p>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item" href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+              </div>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  
+  <div class="sidebar sidebar-style-2">
+    <div class="sidebar-wrapper scrollbar scrollbar-inner">
+      <div class="sidebar-content">
+        <ul class="nav nav-primary">
+          <li class="nav-item"><a href="/dashboard"><i class="fas fa-chart-line"></i><p>Dashboard</p></a></li>
+          <li class="nav-item active"><a href="/inventory"><i class="fa fa-list-alt"></i><p>Inventory</p></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-panel">
+    <div class="content">
+      <div class="page-inner mt--2">
+        <div class="panel-header">
+          <div class="page-header">
+            <h4 class="page-title">Inventory</h4>
+            <ul class="breadcrumbs">
+              <li><i class="fa fa-chevron-right"></i></li>
+              <li class="nav-item"><a href="#">Add PO Details</a></li>
+            </ul>
+            <div class="ml-md-auto py-2 py-md-0"> 
+              <a href="#" id="btnExport" class="btn btn-info btn-xs" title="Export to Excel">
+                <i class="fas fa-file-excel fa-2x"></i>
+              </a>   
+            </div>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>Vendor <span class="txt-red">*</span></label>
+                      <select id="ddlVendor" class="form-control form-control-sm">
+                        <option value="">--select--</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>Vendor Name</label>
+                      <input id="txtVendorName" type="text" readonly class="form-control form-control-sm">
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>PO Date <span class="txt-red">*</span></label>
+                      <input id="txtPODate" type="date" class="form-control form-control-sm">
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>Delivery Date</label>
+                      <input id="txtDeliveryDate" type="date" class="form-control form-control-sm">
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="table-responsive mt-3">
+                  <table class="table table-bordered table-striped">
+                    <thead class="thead-light">
+                      <tr>
+                        <th width="15%">Item ID</th>
+                        <th width="30%">Item Name</th>
+                        <th width="15%">Quantity</th>
+                        <th width="15%">Price</th>
+                        <th width="15%">Total</th>
+                        <th width="10%">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="itemsTableBody"></tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="4" class="text-right"><strong>Grand Total:</strong></td>
+                        <td><strong id="grandTotal">₹0.00</strong></td>
+                        <td></td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+                
+                <div class="row mt-3">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label>Remarks</label>
+                      <textarea id="txtRemarks" rows="3" class="form-control form-control-sm"></textarea>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="pull-right mt-3"> 
+                  <button id="btnAddItem" class="btn btn-success btn-sm"><i class="fas fa-plus"></i> Add Item</button>
+                  <button id="btnSave" class="btn btn-info btn-sm"><i class="fas fa-save"></i> Save</button>
+                  <button id="btnCancel" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <footer class="footer">
+      <div class="container-fluid">
+        <div class="copyright ml-auto">&copy; 2021 <a href="#">Nkaizen Consulting Services</a></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/layout.min.js"></script>
+
+<script>
+let inventoryItems = [];
+
+$(document).ready(function() {
+  const today = new Date().toISOString().split('T')[0];
+  $('#txtPODate').val(today);
+  $('#txtDeliveryDate').val(today);
+  
+  loadVendors();
+  loadInventoryItems();
+  
+  $('#ddlVendor').change(function() {
+    const selectedOption = $(this).find('option:selected');
+    $('#txtVendorName').val(selectedOption.data('name') || '');
+  });
+  
+  $('#btnAddItem').click(function(e) {
+    e.preventDefault();
+    addNewItemRow();
+  });
+  
+  $('#btnSave').click(function(e) {
+    e.preventDefault();
+    savePO();
+  });
+  
+  $('#btnCancel').click(function(e) {
+    e.preventDefault();
+    if (confirm('Clear all fields?')) clearForm();
+  });
+  
+  $('#btnExport').click(function(e) {
+    e.preventDefault();
+    exportToExcel();
+  });
+});
+
+function loadVendors() {
+  $.ajax({
+    url: '/api/vendors',
+    method: 'GET',
+    success: function(response) {
+      if (response.success) {
+        const select = $('#ddlVendor');
+        (response.data || []).forEach(function(vendor) {
+          select.append(`<option value="${vendor.vendor_id}" data-name="${vendor.vendor_name}">${vendor.vendor_id} - ${vendor.vendor_name}</option>`);
+        });
+      }
+    }
+  });
+}
+
+function loadInventoryItems() {
+  $.ajax({
+    url: '/api/inventory/items',
+    method: 'GET',
+    success: function(response) {
+      if (response.success) {
+        inventoryItems = response.items || response.data || [];
+      }
+    }
+  });
+}
+
+function addNewItemRow() {
+  if (inventoryItems.length === 0) {
+    alert('No inventory items available');
+    return;
+  }
+  
+  const rowId = 'row_' + Date.now();
+  let itemOptions = '<option value="">--select--</option>';
+  inventoryItems.forEach(function(item) {
+    itemOptions += `<option value="${item.item_id}">${item.item_id} - ${item.item_name}</option>`;
+  });
+  
+  const row = `
+    <tr id="${rowId}">
+      <td><select class="form-control form-control-sm item-select" data-row="${rowId}">${itemOptions}</select></td>
+      <td class="item-name"></td>
+      <td><input type="number" class="form-control form-control-sm qty-input" min="0" value="0" data-row="${rowId}"></td>
+      <td><input type="number" class="form-control form-control-sm price-input" min="0" step="0.01" value="0" data-row="${rowId}"></td>
+      <td class="total-amount">₹0.00</td>
+      <td><button class="btn btn-danger btn-sm btn-remove" data-row="${rowId}"><i class="fa fa-trash"></i></button></td>
+    </tr>
+  `;
+  
+  $('#itemsTableBody').append(row);
+  
+  $(`#${rowId} .item-select`).change(function() {
+    const itemId = $(this).val();
+    const item = inventoryItems.find(i => i.item_id === itemId);
+    if (item) $(`#${rowId} .item-name`).text(item.item_name);
+  });
+  
+  $(`#${rowId} .qty-input, #${rowId} .price-input`).on('input', function() {
+    const row = $(`#${rowId}`);
+    const qty = parseFloat(row.find('.qty-input').val()) || 0;
+    const price = parseFloat(row.find('.price-input').val()) || 0;
+    row.find('.total-amount').text('₹' + (qty * price).toFixed(2));
+    calculateGrandTotal();
+  });
+  
+  $(`#${rowId} .btn-remove`).click(function() {
+    $(`#${rowId}`).remove();
+    calculateGrandTotal();
+  });
+}
+
+function calculateGrandTotal() {
+  let total = 0;
+  $('#itemsTableBody tr').each(function() {
+    const qty = parseFloat($(this).find('.qty-input').val()) || 0;
+    const price = parseFloat($(this).find('.price-input').val()) || 0;
+    total += (qty * price);
+  });
+  $('#grandTotal').text('₹' + total.toFixed(2));
+}
+
+function savePO() {
+  const vendorId = $('#ddlVendor').val();
+  const vendorName = $('#txtVendorName').val();
+  const poDate = $('#txtPODate').val();
+  const deliveryDate = $('#txtDeliveryDate').val();
+  const remarks = $('#txtRemarks').val();
+  
+  if (!vendorId || !poDate) {
+    alert('Please select vendor and PO date');
+    return;
+  }
+  
+  const items = [];
+  $('#itemsTableBody tr').each(function() {
+    const itemId = $(this).find('.item-select').val();
+    const itemName = $(this).find('.item-name').text();
+    const qty = parseFloat($(this).find('.qty-input').val()) || 0;
+    const price = parseFloat($(this).find('.price-input').val()) || 0;
+    
+    if (qty > 0 && itemId) {
+      items.push({
+        item_id: itemId,
+        item_name: itemName,
+        quantity: qty,
+        price: price,
+        total_amount: qty * price
+      });
+    }
+  });
+  
+  if (items.length === 0) {
+    alert('Please add at least one item');
+    return;
+  }
+  
+  $.ajax({
+    url: '/api/purchase-orders',
+    method: 'POST',
+    contentType: 'application/json',
+    data: JSON.stringify({
+      vendor_id: vendorId,
+      vendor_name: vendorName,
+      po_date: poDate,
+      delivery_date: deliveryDate,
+      remarks: remarks,
+      items: items
+    }),
+    success: function(response) {
+      if (response.success) {
+        alert('PO created successfully!\nPO No: ' + response.po_no);
+        clearForm();
+      } else {
+        alert('Error: ' + response.message);
+      }
+    },
+    error: function() {
+      alert('Failed to create PO');
+    }
+  });
+}
+
+function clearForm() {
+  $('#ddlVendor').val('');
+  $('#txtVendorName').val('');
+  const today = new Date().toISOString().split('T')[0];
+  $('#txtPODate').val(today);
+  $('#txtDeliveryDate').val(today);
+  $('#txtRemarks').val('');
+  $('#itemsTableBody').empty();
+  $('#grandTotal').text('₹0.00');
+}
+
+function exportToExcel() {
+  if ($('#itemsTableBody tr').length === 0) {
+    alert('No items to export');
+    return;
+  }
+  
+  const excelData = [];
+  $('#itemsTableBody tr').each(function() {
+    const itemId = $(this).find('.item-select').val();
+    const itemName = $(this).find('.item-name').text();
+    const qty = parseFloat($(this).find('.qty-input').val()) || 0;
+    const price = parseFloat($(this).find('.price-input').val()) || 0;
+    
+    excelData.push({
+      'Vendor': $('#txtVendorName').val(),
+      'PO Date': $('#txtPODate').val(),
+      'Item ID': itemId,
+      'Item Name': itemName,
+      'Quantity': qty,
+      'Price': price,
+      'Total': qty * price
+    });
+  });
+  
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(excelData);
+  XLSX.utils.book_append_sheet(wb, ws, 'PO Details');
+  XLSX.writeFile(wb, `PO_${$('#txtPODate').val()}.xlsx`);
+}
+</script>
+</body>
+</html>

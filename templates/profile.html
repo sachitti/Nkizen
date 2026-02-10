@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>Profile - Nkaizen Consulting Services</title>
+<meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
+<link rel="shortcut icon" href="/images/favicon.ico">
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/layout.min.css">
+<link rel="stylesheet" href="/css/fonts.min.css">
+</head>
+<body>
+<div class="wrapper">
+<div class="main-header">
+  <div class="logo-header" data-background-color="white"> 
+    <a href="/" class="logo"> <img src="/images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> </a>
+    <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation"> 
+      <span class="navbar-toggler-icon"> <i class="icon-menu"></i> </span> 
+    </button>
+    <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
+    <div class="nav-toggle">
+      <button class="btn btn-toggle toggle-sidebar"> <i class="icon-menu"></i> </button>
+    </div>
+  </div>
+  <nav class="navbar navbar-header navbar-expand-lg" data-background-color="white">
+    <div class="container-fluid">
+      <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+        <li><span class="text-muted m-2"> {{ user.first_name }} {{ user.last_name }}, {{ user.role }}</span> </li>
+        <li class="nav-item dropdown hidden-caret"> 
+          <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
+            <div class="avatar-sm"> <img src="/images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
+          </a>
+          <ul class="dropdown-menu dropdown-user animated fadeIn">
+            <div class="dropdown-user-scroll scrollbar-outer">
+              <li>
+                <div class="user-box">
+                  <div class="avatar-lg"><img src="/images/profile.png" alt="image profile" class="avatar-img rounded"></div>
+                  <div class="u-text">
+                    <h4>{{ user.first_name }}</h4>
+                    <p class="text-muted">{{ user.email }}</p>
+                    <a href="/profile" class="btn btn-xs btn-warning btn-sm">View Profile</a> 
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="/companyinfo"><i class="fa fa-building"></i> Company Info</a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="/settings"><i class="fas fa-cog"></i> Settings</a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="/editprofile"><i class="fas fa-pencil-alt"></i> Edit Profile</a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a> 
+              </li>
+            </div>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<div class="sidebar sidebar-style-2">
+  <div class="sidebar-wrapper scrollbar scrollbar-inner">
+    <div class="sidebar-content">
+      <ul class="nav nav-primary">
+        <li class="nav-item"><a href="/dashboard"><i class="fas fa-chart-line"></i><p>Dashboard</p></a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="main-panel">
+  <div class="content">
+    <div class="page-inner mt--2">
+      <div class="panel-header">
+        <div class="page-header">
+          <h4 class="page-title">User Profile</h4>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-8">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Profile Information</div>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" class="form-control" value="{{ user.first_name }}" readonly>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" class="form-control" value="{{ user.last_name }}" readonly>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" value="{{ user.email }}" readonly>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Role</label>
+                    <input type="text" class="form-control" value="{{ user.role }}" readonly>
+                  </div>
+                </div>
+              </div>
+              <div class="card-action">
+                <a href="/editprofile" class="btn btn-warning">Edit Profile</a>
+                <a href="/dashboard" class="btn btn-default">Back to Dashboard</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/layout.min.js"></script>
+</body>
+</html>

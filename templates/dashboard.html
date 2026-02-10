@@ -107,12 +107,12 @@
           </a>
           <div class="collapse" id="tables">
             <ul class="nav nav-collapse">
-              <li><a href="emp-report.html"><span class="sub-item">Employee</span></a></li>
-              <li><a href="client-report.html"><span class="sub-item">Clients</span></a></li>
+              <li><a href="/emp-report"><span class="sub-item">Employee</span></a></li>
+              <li><a href="/client-report"><span class="sub-item">Clients</span></a></li>
             </ul>
           </div>
         </li>
-        <li class="nav-item"><a href="settings-branches.html"><i class="fa fa-building"></i>
+        <li class="nav-item"><a href="/settings-branches"><i class="fa fa-building"></i>
           <p>Branches</p>
           </a> 
         </li>
@@ -181,7 +181,7 @@
                 <div class="col-7 col-stats">
                   <div class="numbers">
                     <p class="card-category">Employees</p>
-                    <h4 class="card-title">0</h4>
+                    <h4 class="card-title" id="employeeCount">0</h4>
                   </div>
                 </div>
               </div>
@@ -200,7 +200,7 @@
                 <div class="col-7 col-stats">
                   <div class="numbers">
                     <p class="card-category">Clients</p>
-                    <h4 class="card-title">0</h4>
+                    <h4 class="card-title" id="clientCount">0</h4>
                   </div>
                 </div>
               </div>
@@ -219,7 +219,7 @@
                 <div class="col-7 col-stats">
                   <div class="numbers">
                     <p class="card-category">Bills</p>
-                    <h4 class="card-title">0</h4>
+                    <h4 class="card-title" id="billCount">0</h4>
                   </div>
                 </div>
               </div>
@@ -238,7 +238,7 @@
                 <div class="col-7 col-stats">
                   <div class="numbers">
                     <p class="card-category">Receipts</p>
-                    <h4 class="card-title">0</h4>
+                    <h4 class="card-title" id="receiptCount">0</h4>
                   </div>
                 </div>
               </div>
@@ -315,6 +315,61 @@ function updateUserInfo(user) {
     document.getElementById('infoEmail').textContent = user.office_email || 'N/A';
     document.getElementById('infoState').textContent = user.state || 'N/A';
     document.getElementById('infoBranch').textContent = user.branch_name || 'N/A';
+    
+    // Load dashboard statistics
+    loadDashboardStats();
+}
+
+// Load dashboard statistics
+function loadDashboardStats() {
+    // Load employee count
+    fetch('/api/employees')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('employeeCount').textContent = data.total || 0;
+            }
+        })
+        .catch(error => console.error('Error loading employees:', error));
+    
+    // Load client count
+    fetch('/api/clients')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const clientCount = data.clients ? data.clients.length : 0;
+                document.getElementById('clientCount').textContent = clientCount;
+            }
+        })
+        .catch(error => console.error('Error loading clients:', error));
+    
+    // Load billing count
+    fetch('/api/billing')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const billCount = data.billing ? data.billing.length : 0;
+                document.getElementById('billCount').textContent = billCount;
+            }
+        })
+        .catch(error => {
+            console.error('Error loading billing:', error);
+            document.getElementById('billCount').textContent = 0;
+        });
+    
+    // Load receipts count
+    fetch('/api/receipts')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const receiptCount = data.receipts ? data.receipts.length : 0;
+                document.getElementById('receiptCount').textContent = receiptCount;
+            }
+        })
+        .catch(error => {
+            console.error('Error loading receipts:', error);
+            document.getElementById('receiptCount').textContent = 0;
+        });
 }
 
 function logout() {

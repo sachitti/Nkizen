@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>Nkaizen Consulting Services</title>
+<meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
+<link rel="shortcut icon" href="/images/favicon.ico">
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/layout.min.css">
+<link rel="stylesheet" href="/css/fonts.min.css">
+<!-- SheetJS for Excel Export -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="wrapper">
+  <!-- Header -->
+  <div class="main-header">
+    <div class="logo-header" data-background-color="white"> 
+      <a href="/dashboard" class="logo"> 
+        <img src="/images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> 
+      </a>
+      <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation"> 
+        <span class="navbar-toggler-icon"> <i class="icon-menu"></i> </span> 
+      </button>
+      <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
+      <div class="nav-toggle">
+        <button class="btn btn-toggle toggle-sidebar"> <i class="icon-menu"></i> </button>
+      </div>
+    </div>
+    <nav class="navbar navbar-header navbar-expand-lg" data-background-color="white">
+      <div class="container-fluid">
+        <div class="collapse" id="search-nav">
+          <form class="navbar-left navbar-form nav-search mr-md-3">
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <button type="submit" class="btn btn-search pr-1"> <i class="fa fa-search search-icon"></i> </button>
+              </div>
+              <input type="text" placeholder="Search ..." class="form-control">
+            </div>
+          </form>
+        </div>
+        <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+          <li class="nav-item toggle-nav-search hidden-caret"> 
+            <a class="nav-link" data-toggle="collapse" href="#search-nav" role="button" aria-expanded="false" aria-controls="search-nav"> 
+              <i class="fa fa-search"></i> 
+            </a> 
+          </li>
+          <li class="nav-item dropdown hidden-caret"> 
+            <a class="nav-link dropdown-toggle" href="#" id="notifDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> 
+              <i class="fa fa-bell"></i> 
+              <span class="notification">4</span> 
+            </a>
+            <ul class="dropdown-menu notif-box animated fadeIn" aria-labelledby="notifDropdown">
+              <li>
+                <div class="dropdown-title">You have 4 new notification</div>
+              </li>
+              <li>
+                <div class="notif-scroll scrollbar-outer">
+                  <div class="notif-center"> 
+                    <a href="#">
+                      <div class="notif-icon notif-primary"> <i class="fa fa-user-plus"></i> </div>
+                      <div class="notif-content"> <span class="block"> New user registered </span> <span class="time">5 minutes ago</span> </div>
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li> <a class="see-all" href="javascript:void(0);">See all notifications<i class="fa fa-angle-right"></i> </a> </li>
+            </ul>
+          </li>
+          <li><span class="text-muted m-2" id="userDisplay">{{ user.first_name }} {{ user.last_name }}, {{ user.role }}</span> </li>
+          <li class="nav-item dropdown hidden-caret"> 
+            <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
+              <div class="avatar-sm"> <img src="/images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
+            </a>
+            <ul class="dropdown-menu dropdown-user animated fadeIn">
+              <div class="dropdown-user-scroll scrollbar-outer">
+                <li>
+                  <div class="user-box">
+                    <div class="avatar-lg"><img src="/images/profile.png" alt="image profile" class="avatar-img rounded"></div>
+                    <div class="u-text">
+                      <h4 id="profileName">{{ user.first_name }}</h4>
+                      <p class="text-muted" id="profileEmail">{{ user.email }}</p>
+                      <a href="/profile" class="btn btn-xs btn-warning btn-sm">View Profile</a> 
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item" href="/company-info"><i class="fa fa-building"></i> Company Info</a>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item" href="/settings"><i class="fas fa-cog"></i> Settings</a>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item" href="/edit-profile"><i class="fas fa-pencil-alt"></i> Edit Profile</a>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item" href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a> 
+                </li>
+              </div>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  
+  <!-- Sidebar Menu -->
+  <div class="sidebar sidebar-style-2">
+    <div class="sidebar-wrapper scrollbar scrollbar-inner">
+      <div class="sidebar-content">
+        <ul class="nav nav-primary">
+          <li class="nav-item"><a href="/dashboard"><i class="fas fa-chart-line"></i>
+            <p>Dashboard</p>
+            </a> 
+          </li>
+          <li class="nav-item"> 
+            <a data-toggle="collapse" href="#base"> <i class="fas fa-layer-group"></i>
+              <p>Employees</p>
+              <span class="caret"></span> 
+            </a>
+            <div class="collapse" id="base">
+              <ul class="nav nav-collapse">
+                <li> <a href="/emp-details"> <span class="sub-item">Employees Details </span> </a> </li>
+                <li> <a href="/attendance"> <span class="sub-item">Attendence </span> </a> </li>
+                <li> <a href="/loans"> <span class="sub-item">Loans</span> </a> </li>
+                <li> <a href="/payslip"> <span class="sub-item">Payslip</span> </a> </li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item"> 
+            <a data-toggle="collapse" href="#sidebarLayouts"> <i class="fa fa-user"></i>
+              <p>Clients</p>
+              <span class="caret"></span> 
+            </a>
+            <div class="collapse" id="sidebarLayouts">
+              <ul class="nav nav-collapse">
+                <li> <a href="/client-details"> <span class="sub-item">Client Details</span> </a> </li>
+                <li> <a href="/contracts"> <span class="sub-item">Contracts</span> </a> </li>
+                <li> <a href="/licenses"> <span class="sub-item">License</span> </a> </li>
+                <li> <a href="/client-attendance"> <span class="sub-item">Attendance</span> </a> </li>
+                <li> <a href="/billing"> <span class="sub-item">Billing</span> </a> </li>
+                <li> <a href="/receipts"> <span class="sub-item">Receipts</span> </a> </li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item active"><a href="/inventory"><i class="fa fa-list-alt"></i>
+            <p>Inventory</p>
+            </a> 
+          </li>
+          <li class="nav-item"> 
+            <a data-toggle="collapse" href="#tables"> <i class="fas fa-file-pdf"></i>
+              <p>Reports</p>
+              <span class="caret"></span> 
+            </a>
+            <div class="collapse" id="tables">
+              <ul class="nav nav-collapse">
+                <li> <a href="/emp-report"> <span class="sub-item">Employee</span> </a> </li>
+                <li> <a href="/client-report"> <span class="sub-item">Clients</span> </a> </li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item"><a href="/settings-branches"><i class="fa fa-building"></i>
+            <p>Branches </p>
+            </a> 
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Main Panel -->
+  <div class="main-panel">
+    <div class="content">
+      <div class="page-inner mt--2">
+        <div class="panel-header">
+          <div class="page-header">
+            <h4 class="page-title">Inventory</h4>
+            <ul class="breadcrumbs">
+              <li class=""> <i class="fa fa-chevron-right"></i> </li>
+              <li class="nav-item"> <a href="#">Modify PO Details</a> </li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card full-height">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6 col-lg-3">
+                    <div class="form-group">
+                      <label>Vendor ID</label>
+                      <select name="ddlVendor" id="ddlVendor" class="form-control form-control-sm">
+                        <option value="">--select--</option>
+                      </select>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6 col-lg-3">
+                    <div class="form-group">
+                      <label>Vendor Name</label>
+                      <input name="txtVendorName" type="text" id="txtVendorName" readonly class="form-control form-control-sm">
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6 col-lg-3">
+                    <div class="form-group">
+                      <label>PO No <span class="txt-red">*</span></label>
+                      <select name="ddlPO" id="ddlPO" class="form-control form-control-sm">
+                        <option value="">--select--</option>
+                      </select>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6 col-lg-3">
+                    <div class="form-group">
+                      <label>Date <span class="txt-red">*</span></label>
+                      <input id="txtPODate" name="txtPODate" type="date" class="form-control form-control-sm">
+                    </div> 
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label>Remarks <span class="txt-red">*</span></label>
+                      <textarea id="txtRemarks" name="txtRemarks" rows="3" class="form-control form-control-sm"></textarea>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Items Table -->
+                <div class="table-responsive mt-3">
+                  <table class="table table-bordered table-striped" id="itemsTable">
+                    <thead class="thead-light">
+                      <tr>
+                        <th width="15%">Item ID</th>
+                        <th width="30%">Item Name</th>
+                        <th width="15%">Quantity</th>
+                        <th width="15%">Price</th>
+                        <th width="15%">Total Amount</th>
+                        <th width="10%">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="itemsTableBody">
+                      <tr>
+                        <td colspan="6" class="text-center">Please select a PO to modify</td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="4" class="text-right"><strong>Grand Total:</strong></td>
+                        <td><strong id="grandTotal">₹0.00</strong></td>
+                        <td></td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+                
+                <div class="ml-md-auto py-2 py-md-0 pull-right mt-3"> 
+                  <a href="#" id="btnAddItem" class="btn btn-success btn-sm">
+                    <i class="fas fa-plus"></i> Add Item
+                  </a>
+                  <a href="#" id="btnSave" class="btn btn-info btn-sm">
+                    <i class="fas fa-save"></i> Save
+                  </a> 
+                  <a href="#" id="btnCancel" class="btn btn-danger btn-sm">
+                    <i class="fas fa-times"></i> Cancel
+                  </a> 
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <footer class="footer">
+      <div class="container-fluid">
+        <nav class="pull-left">
+          <ul class="nav">
+            <li class="nav-item"> <a class="nav-link" href="/terms"> Terms & Conditions </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="/privacy"> Privacy Policy </a> </li>
+          </ul>
+        </nav>
+        <div class="copyright ml-auto"> &copy; 2021 <a href="#">Nkaizen Consulting Services</a></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/jquery-ui.min.js"></script>
+<script src="/js/jquery.scrollbar.min.js"></script>
+<script src="/js/layout.min.js"></script>
+
+<script>
+let inventoryItems = [];
+let currentPO = null;
+
+$(document).ready(function() {
+  // Set today's date as default
+  const today = new Date().toISOString().split('T')[0];
+  $('#txtPODate').val(today);
+  
+  // Load vendors, POs, and inventory items
+  loadVendors();
+  loadPurchaseOrders();
+  loadInventoryItems();
+  
+  // Vendor selection change
+  $('#ddlVendor').change(function() {
+    const selectedOption = $(this).find('option:selected');
+    const vendorName = selectedOption.data('name') || '';
+    $('#txtVendorName').val(vendorName);
+  });
+  
+  // PO selection change
+  $('#ddlPO').change(function() {
+    const poNo = $(this).val();
+    if (poNo) {
+      loadPODetails(poNo);
+    } else {
+      clearForm();
+    }
+  });
+  
+  // Add item button
+  $('#btnAddItem').click(function(e) {
+    e.preventDefault();
+    if (!currentPO) {
+      alert('Please select a PO first');
+      return;
+    }
+    addNewItemRow();
+  });
+  
+  // Save button click
+  $('#btnSave').click(function(e) {
+    e.preventDefault();
+    savePO();
+  });
+  
+  // Cancel button click
+  $('#btnCancel').click(function(e) {
+    e.preventDefault();
+    if (confirm('Are you sure you want to cancel? All unsaved changes will be lost.')) {
+      clearForm();
+    }
+  });
+});
+
+function loadVendors() {
+  $.ajax({
+    url: '/api/vendors',
+    method: 'GET',
+    success: function(response) {
+      if (response.success) {
+        const select = $('#ddlVendor');
+        const vendors = response.data || [];
+        
+        vendors.forEach(function(vendor) {
+          select.append(`<option value="${vendor.vendor_id}" data-name="${vendor.vendor_name}">${vendor.vendor_id} - ${vendor.vendor_name}</option>`);
+        });
+      }
+    },
+    error: function(xhr, status, error) {
+      console.error('Error loading vendors:', error);
+    }
+  });
+}
+
+function loadPurchaseOrders() {
+  $.ajax({
+    url: '/api/purchase-orders',
+    method: 'GET',
+    success: function(response) {
+      if (response.success) {
+        const select = $('#ddlPO');
+        const pos = response.data || [];
+        
+        pos.forEach(function(po) {
+          select.append(`<option value="${po.po_no}">${po.po_no} - ${po.vendor_name || 'N/A'}</option>`);
+        });
+      }
+    },
+    error: function(xhr, status, error) {
+      console.error('Error loading purchase orders:', error);
+    }
+  });
+}
+
+function loadInventoryItems() {
+  $.ajax({
+    url: '/api/inventory/items',
+    method: 'GET',
+    success: function(response) {
+      if (response.success) {
+        inventoryItems = response.items || response.data || [];
+      }
+    },
+    error: function(xhr, status, error) {
+      console.error('Error loading inventory items:', error);
+    }
+  });
+}
+
+function loadPODetails(poNo) {
+  $.ajax({
+    url: `/api/purchase-orders/${poNo}`,
+    method: 'GET',
+    success: function(response) {
+      if (response.success) {
+        currentPO = response.po;
+        
+        // Populate form fields
+        $('#ddlVendor').val(currentPO.vendor_id);
+        $('#txtVendorName').val(currentPO.vendor_name);
+        $('#txtPODate').val(currentPO.po_date);
+        $('#txtRemarks').val(currentPO.remarks || '');
+        
+        // Load items
+        clearItems();
+        response.items.forEach(function(item) {
+          addItemRow(item);
+        });
+        calculateGrandTotal();
+      }
+    },
+    error: function(xhr, status, error) {
+      console.error('Error loading PO details:', error);
+      alert('Failed to load PO details');
+    }
+  });
+}
+
+function addNewItemRow() {
+  if (inventoryItems.length === 0) {
+    alert('No inventory items available. Please add items first.');
+    return;
+  }
+  
+  const item = {
+    item_id: '',
+    item_name: '',
+    quantity: 0,
+    price: 0,
+    total_amount: 0
+  };
+  
+  addItemRow(item, true);
+}
+
+function addItemRow(item, isNew = false) {
+  const rowId = 'row_' + Date.now();
+  
+  let itemOptions = '<option value="">--select--</option>';
+  inventoryItems.forEach(function(invItem) {
+    const selected = invItem.item_id === item.item_id ? 'selected' : '';
+    itemOptions += `<option value="${invItem.item_id}" ${selected}>${invItem.item_id} - ${invItem.item_name}</option>`;
+  });
+  
+  const row = `
+    <tr id="${rowId}">
+      <td>
+        ${isNew ? `<select class="form-control form-control-sm item-select" data-row="${rowId}">${itemOptions}</select>` : item.item_id}
+      </td>
+      <td class="item-name">${item.item_name}</td>
+      <td><input type="number" class="form-control form-control-sm qty-input" min="0" value="${item.quantity}" data-row="${rowId}"></td>
+      <td><input type="number" class="form-control form-control-sm price-input" min="0" step="0.01" value="${item.price}" data-row="${rowId}"></td>
+      <td class="total-amount">₹${parseFloat(item.total_amount).toFixed(2)}</td>
+      <td><button class="btn btn-danger btn-sm btn-remove" data-row="${rowId}"><i class="fa fa-trash"></i></button></td>
+    </tr>
+  `;
+  
+  $('#itemsTableBody').append(row);
+  
+  // Add event listeners
+  $(`#${rowId} .item-select`).change(function() {
+    const itemId = $(this).val();
+    const invItem = inventoryItems.find(i => i.item_id === itemId);
+    if (invItem) {
+      $(`#${rowId} .item-name`).text(invItem.item_name);
+    }
+  });
+  
+  $(`#${rowId} .qty-input, #${rowId} .price-input`).on('input', function() {
+    calculateRowTotal(rowId);
+    calculateGrandTotal();
+  });
+  
+  $(`#${rowId} .btn-remove`).click(function() {
+    $(`#${rowId}`).remove();
+    calculateGrandTotal();
+  });
+}
+
+function calculateRowTotal(rowId) {
+  const row = $(`#${rowId}`);
+  const qty = parseFloat(row.find('.qty-input').val()) || 0;
+  const price = parseFloat(row.find('.price-input').val()) || 0;
+  const total = qty * price;
+  row.find('.total-amount').text('₹' + total.toFixed(2));
+}
+
+function calculateGrandTotal() {
+  let grandTotal = 0;
+  $('#itemsTableBody tr').each(function() {
+    const qty = parseFloat($(this).find('.qty-input').val()) || 0;
+    const price = parseFloat($(this).find('.price-input').val()) || 0;
+    grandTotal += (qty * price);
+  });
+  $('#grandTotal').text('₹' + grandTotal.toFixed(2));
+}
+
+function clearItems() {
+  $('#itemsTableBody').empty();
+  $('#grandTotal').text('₹0.00');
+}
+
+function savePO() {
+  const poNo = $('#ddlPO').val();
+  const vendorId = $('#ddlVendor').val();
+  const vendorName = $('#txtVendorName').val();
+  const poDate = $('#txtPODate').val();
+  const remarks = $('#txtRemarks').val();
+  
+  // Validation
+  if (!poNo) {
+    alert('Please select a PO');
+    return;
+  }
+  if (!vendorId) {
+    alert('Please select a vendor');
+    return;
+  }
+  if (!poDate) {
+    alert('Please select PO date');
+    return;
+  }
+  if (!remarks) {
+    alert('Please enter remarks');
+    return;
+  }
+  
+  // Collect items
+  const items = [];
+  $('#itemsTableBody tr').each(function() {
+    const itemSelect = $(this).find('.item-select');
+    const itemId = itemSelect.length > 0 ? itemSelect.val() : $(this).find('td:first').text();
+    const itemName = $(this).find('.item-name').text();
+    const qty = parseFloat($(this).find('.qty-input').val()) || 0;
+    const price = parseFloat($(this).find('.price-input').val()) || 0;
+    
+    if (qty > 0 && itemId) {
+      items.push({
+        item_id: itemId,
+        item_name: itemName,
+        quantity: qty,
+        price: price,
+        total_amount: qty * price
+      });
+    }
+  });
+  
+  if (items.length === 0) {
+    alert('Please add at least one item with quantity greater than 0');
+    return;
+  }
+  
+  // Save data
+  const data = {
+    vendor_id: vendorId,
+    vendor_name: vendorName,
+    po_date: poDate,
+    delivery_date: poDate, // Can add separate field if needed
+    remarks: remarks,
+    items: items
+  };
+  
+  $.ajax({
+    url: `/api/purchase-orders/${poNo}`,
+    method: 'PUT',
+    contentType: 'application/json',
+    data: JSON.stringify(data),
+    success: function(response) {
+      if (response.success) {
+        alert('PO updated successfully!');
+        // Reload PO details
+        loadPODetails(poNo);
+      } else {
+        alert('Error: ' + response.message);
+      }
+    },
+    error: function(xhr, status, error) {
+      console.error('Error updating PO:', error);
+      alert('Failed to update PO');
+    }
+  });
+}
+
+function clearForm() {
+  currentPO = null;
+  $('#ddlPO').val('');
+  $('#ddlVendor').val('');
+  $('#txtVendorName').val('');
+  const today = new Date().toISOString().split('T')[0];
+  $('#txtPODate').val(today);
+  $('#txtRemarks').val('');
+  $('#itemsTableBody').html('<tr><td colspan="6" class="text-center">Please select a PO to modify</td></tr>');
+  $('#grandTotal').text('₹0.00');
+}
+</script>
+
+</body>
+</html>

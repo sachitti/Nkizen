@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>Nkaizen Consulting Services - Branch Resource Issue</title>
+<meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
+<link rel="shortcut icon" href="/images/favicon.ico">
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/layout.min.css">
+<link rel="stylesheet" href="/css/fonts.min.css">
+</head>
+<body>
+<div class="wrapper">
+  <!-- Header -->
+  <div class="main-header">
+    <div class="logo-header" data-background-color="white"> 
+      <a href="/dashboard" class="logo"> 
+        <img src="/images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> 
+      </a>
+      <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation"> 
+        <span class="navbar-toggler-icon"> <i class="icon-menu"></i> </span> 
+      </button>
+      <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
+      <div class="nav-toggle">
+        <button class="btn btn-toggle toggle-sidebar"> <i class="icon-menu"></i> </button>
+      </div>
+    </div>
+    <nav class="navbar navbar-header navbar-expand-lg" data-background-color="white">
+      <div class="container-fluid">
+        <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+          <li><span class="text-muted m-2" id="userDisplayName">Loading...</span> </li>
+          <li class="nav-item dropdown hidden-caret"> 
+            <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
+              <div class="avatar-sm"> <img src="/images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
+            </a>
+            <ul class="dropdown-menu dropdown-user animated fadeIn">
+              <div class="dropdown-user-scroll scrollbar-outer">
+                <li>
+                  <div class="user-box">
+                    <div class="avatar-lg"><img src="/images/profile.png" alt="image profile" class="avatar-img rounded"></div>
+                    <div class="u-text">
+                      <h4 id="userName">User</h4>
+                      <p class="text-muted" id="userEmail">email@example.com</p>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a> 
+                </li>
+              </div>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  
+  <!-- Sidebar Menu -->
+  <div class="sidebar sidebar-style-2">
+    <div class="sidebar-wrapper scrollbar scrollbar-inner">
+      <div class="sidebar-content">
+        <ul class="nav nav-primary">
+          <li class="nav-item"><a href="/dashboard"><i class="fas fa-chart-line"></i>
+            <p>Dashboard</p>
+            </a> 
+          </li>
+          <li class="nav-item"> 
+            <a data-toggle="collapse" href="#base"> <i class="fas fa-layer-group"></i>
+              <p>Employees</p>
+              <span class="caret"></span> 
+            </a>
+            <div class="collapse" id="base">
+              <ul class="nav nav-collapse">
+                <li><a href="/emp-details"><span class="sub-item">Employees Details</span></a></li>
+                <li><a href="/emp-salary"><span class="sub-item">Employee Salary Structure</span></a></li>
+                <li><a href="/attendance"><span class="sub-item">Attendance</span></a></li>
+                <li><a href="/loans"><span class="sub-item">Loans</span></a></li>
+                <li><a href="/payslip"><span class="sub-item">Payslip</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item"> 
+            <a data-toggle="collapse" href="#sidebarLayouts"> <i class="fa fa-user"></i>
+              <p>Clients</p>
+              <span class="caret"></span> 
+            </a>
+            <div class="collapse" id="sidebarLayouts">
+              <ul class="nav nav-collapse">
+                <li><a href="/client-details"><span class="sub-item">Client Details</span></a></li>
+                <li><a href="/contracts"><span class="sub-item">Contracts</span></a></li>
+                <li><a href="/licenses"><span class="sub-item">License</span></a></li>
+                <li><a href="/client-attendance"><span class="sub-item">Attendance</span></a></li>
+                <li><a href="/billing"><span class="sub-item">Billing</span></a></li>
+                <li><a href="/receipts"><span class="sub-item">Receipts</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item active"><a href="/inventory"><i class="fa fa-list-alt"></i>
+            <p>Inventory</p>
+            </a> 
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Main Panel -->
+  <div class="main-panel">
+    <div class="content">
+      <div class="page-inner mt--2">
+        <div class="panel-header">
+          <div class="page-header">
+            <h4 class="page-title">Inventory</h4>
+            <ul class="breadcrumbs">
+              <li class=""><i class="fa fa-chevron-right"></i></li>
+              <li class="nav-item"><a href="#">Branch Resource Issue</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card full-height">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6 col-lg-3">
+                    <div class="form-group">
+                      <label>Select Branch <span class="txt-red">*</span></label>
+                      <select name="ddlBranch" id="ddlBranch" class="form-control form-control-sm">
+                        <option value="">--Select--</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Chennai">Chennai</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-3">
+                    <div class="form-group">
+                      <label>ID</label>
+                      <input name="txtTransactionID" type="text" id="txtTransactionID" disabled class="form-control form-control-sm" value="Auto-generated">
+                    </div> 
+                  </div>
+                  <div class="col-md-6 col-lg-3">
+                    <div class="form-group">
+                      <label>LR Number</label>
+                      <input name="txtLRNumber" type="text" id="txtLRNumber" class="form-control form-control-sm">
+                    </div> 
+                  </div>
+                </div>
+                
+                <div class="ml-md-auto py-2 py-md-0 pull-right"> 
+                  <button id="btnSave" class="btn btn-info btn-sm"><i class="fas fa-save"></i> Save</button> 
+                  <button id="btnCancel" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</button> 
+                </div>
+                
+                <div class="clearfix"></div>
+                <div class="dropdown-divider"></div>
+                
+                <!-- Resource Table -->
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="table-responsive">
+                      <table class="table table-bordered" id="resourceTable">
+                        <thead>
+                          <tr>
+                            <th>Resource ID</th>
+                            <th>Resource Name</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Total Amount</th>
+                          </tr>
+                        </thead>
+                        <tbody id="resourceTableBody">
+                          <tr>
+                            <td colspan="5" class="text-center">Loading resources...</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <footer class="footer">
+      <div class="container-fluid">
+        <nav class="pull-left">
+          <ul class="nav">
+            <li class="nav-item"><a class="nav-link" href="terms.html">Terms & Conditions</a></li>
+            <li class="nav-item"><a class="nav-link" href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </nav>
+        <div class="copyright ml-auto">&copy; 2021 <a href="#">Nkaizen Consulting Services</a></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/jquery-ui.min.js"></script>
+<script src="/js/jquery.scrollbar.min.js"></script>
+<script src="/js/layout.min.js"></script>
+
+<script>
+let resources = [];
+let currentUser = null;
+
+// Check session
+window.onload = function() {
+    const userStr = sessionStorage.getItem('user');
+    
+    if (userStr) {
+        currentUser = JSON.parse(userStr);
+        updateUserInfo(currentUser);
+    } else {
+        fetch('/api/session')
+            .then(response => response.json())
+            .then(data => {
+                if (!data.logged_in) {
+                    window.location.href = '/login';
+                    return;
+                }
+                currentUser = {
+                    user_id: data.user_id,
+                    first_name: data.first_name,
+                    last_name: data.last_name,
+                    office_email: data.email
+                };
+                sessionStorage.setItem('user', JSON.stringify(currentUser));
+                updateUserInfo(currentUser);
+            })
+            .catch(error => {
+                console.error('Session check failed:', error);
+                window.location.href = '/login';
+            });
+    }
+    
+    // Load inventory items
+    loadResources();
+};
+
+function updateUserInfo(user) {
+    document.getElementById('userDisplayName').textContent = user.first_name + ' ' + user.last_name;
+    document.getElementById('userName').textContent = user.first_name + ' ' + user.last_name;
+    document.getElementById('userEmail').textContent = user.office_email || 'N/A';
+}
+
+function logout() {
+    sessionStorage.removeItem('user');
+    fetch('/logout', { method: 'POST' })
+        .then(() => window.location.href = '/login')
+        .catch(() => window.location.href = '/login');
+}
+
+// Load resources from inventory
+function loadResources() {
+    fetch('/api/inventory/items')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                resources = data.items || [];
+                displayResources();
+            } else {
+                alert('Error loading resources');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Failed to load resources');
+        });
+}
+
+// Display resources in table
+function displayResources() {
+    const tbody = document.getElementById('resourceTableBody');
+    tbody.innerHTML = '';
+    
+    if (resources.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center">No resources found. Please add items first.</td></tr>';
+        return;
+    }
+    
+    resources.forEach((resource, index) => {
+        const row = `
+            <tr data-index="${index}" data-item-id="${resource.item_id}">
+                <td>${resource.item_id}</td>
+                <td>${resource.item_name}</td>
+                <td><input type="number" class="form-control form-control-sm qty-input" value="0" min="0" style="width:100px;" data-index="${index}"></td>
+                <td><input type="number" class="form-control form-control-sm price-input" value="0" min="0" step="0.01" style="width:120px;" data-index="${index}"></td>
+                <td><input type="number" class="form-control form-control-sm total-input" value="0" readonly style="width:120px;" data-index="${index}"></td>
+            </tr>
+        `;
+        tbody.innerHTML += row;
+    });
+    
+    // Add event listeners for quantity and price changes
+    document.querySelectorAll('.qty-input, .price-input').forEach(input => {
+        input.addEventListener('input', calculateTotal);
+    });
+}
+
+// Calculate total amount
+function calculateTotal(event) {
+    const index = event.target.dataset.index;
+    const qtyInput = document.querySelector(`.qty-input[data-index="${index}"]`);
+    const priceInput = document.querySelector(`.price-input[data-index="${index}"]`);
+    const totalInput = document.querySelector(`.total-input[data-index="${index}"]`);
+    
+    const qty = parseFloat(qtyInput.value) || 0;
+    const price = parseFloat(priceInput.value) || 0;
+    const total = qty * price;
+    
+    totalInput.value = total.toFixed(2);
+}
+
+// Save button click
+document.getElementById('btnSave').addEventListener('click', function() {
+    const branch = document.getElementById('ddlBranch').value;
+    const lrNumber = document.getElementById('txtLRNumber').value;
+    
+    if (!branch) {
+        alert('Please select a branch');
+        return;
+    }
+    
+    // Collect resource issue data
+    const issueItems = [];
+    document.querySelectorAll('#resourceTableBody tr').forEach(row => {
+        const itemId = row.dataset.itemId;
+        if (!itemId) return;
+        
+        const index = row.dataset.index;
+        const qty = parseFloat(document.querySelector(`.qty-input[data-index="${index}"]`).value) || 0;
+        const price = parseFloat(document.querySelector(`.price-input[data-index="${index}"]`).value) || 0;
+        const total = parseFloat(document.querySelector(`.total-input[data-index="${index}"]`).value) || 0;
+        
+        if (qty > 0) {
+            issueItems.push({
+                item_id: itemId,
+                item_name: resources[index].item_name,
+                quantity: qty,
+                price: price,
+                total_amount: total
+            });
+        }
+    });
+    
+    if (issueItems.length === 0) {
+        alert('Please enter quantity for at least one item');
+        return;
+    }
+    
+    const issueData = {
+        branch: branch,
+        lr_number: lrNumber,
+        items: issueItems,
+        created_by: currentUser.user_id
+    };
+    
+    console.log('Saving:', issueData);
+    
+    // Save to backend
+    fetch('/api/inventory/branch-issue', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(issueData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Branch resource issue saved successfully!');
+            clearForm();
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Failed to save branch resource issue');
+    });
+});
+
+// Cancel button click
+document.getElementById('btnCancel').addEventListener('click', function() {
+    if (confirm('Are you sure you want to cancel? All unsaved data will be lost.')) {
+        clearForm();
+    }
+});
+
+// Clear form
+function clearForm() {
+    document.getElementById('ddlBranch').value = '';
+    document.getElementById('txtLRNumber').value = '';
+    
+    // Reset all quantities, prices, and totals
+    document.querySelectorAll('.qty-input').forEach(input => input.value = '0');
+    document.querySelectorAll('.price-input').forEach(input => input.value = '0');
+    document.querySelectorAll('.total-input').forEach(input => input.value = '0');
+}
+</script>
+</body>
+</html>
