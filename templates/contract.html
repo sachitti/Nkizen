@@ -4,16 +4,16 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <title>Nkaizen Consulting Services</title>
 <meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
-<link rel="shortcut icon" href="images/favicon.ico">
-<link rel="stylesheet" href="css/bootstrap.min.css">
-<link rel="stylesheet" href="css/layout.min.css">
-<link rel="stylesheet" href="css/fonts.min.css">
+<link rel="shortcut icon" href="/images/favicon.ico">
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/layout.min.css">
+<link rel="stylesheet" href="/css/fonts.min.css">
 </head>
 <body>
 <div class="wrapper">
   <!-- Header -->
   <div class="main-header">
-    <div class="logo-header" data-background-color="white"> <a href="index.html" class="logo"> <img src="images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> </a>
+    <div class="logo-header" data-background-color="white"> <a href="/dashboard" class="logo"> <img src="/images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> </a>
       <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"> <i class="icon-menu"></i> </span> </button>
       <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
       <div class="nav-toggle">
@@ -59,18 +59,18 @@
               <li> <a class="see-all" href="javascript:void(0);">See all notifications<i class="fa fa-angle-right"></i> </a> </li>
             </ul>
           </li>
-          <li><span class="text-muted m-2"> Damodhar Reddy, Admin</span> </li>
+          <li><span class="text-muted m-2"> {{ user.first_name }} {{ user.last_name }}, {{ user.role }}</span> </li>
           <li class="nav-item dropdown hidden-caret"> <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
-            <div class="avatar-sm"> <img src="images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
+            <div class="avatar-sm"> <img src="/images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
             </a>
             <ul class="dropdown-menu dropdown-user animated fadeIn">
               <div class="dropdown-user-scroll scrollbar-outer">
                 <li>
                   <div class="user-box">
-                    <div class="avatar-lg"><img src="images/profile.png" alt="image profile" class="avatar-img rounded"></div>
+                    <div class="avatar-lg"><img src="/images/profile.png" alt="image profile" class="avatar-img rounded"></div>
                     <div class="u-text">
-                      <h4>Damodhar</h4>
-                      <p class="text-muted">Damodhar@gmail.com</p>
+                      <h4>{{ user.first_name }} {{ user.last_name }}</h4>
+                      <p class="text-muted">{{ user.email }}</p>
                       <a href="profile.html" class="btn btn-xs btn-warning btn-sm">View Profile</a> </div>
                   </div>
                 </li>
@@ -116,12 +116,12 @@
             <span class="caret"></span> </a>
             <div class="collapse show" id="sidebarLayouts">
               <ul class="nav nav-collapse">
-               <li > <a href="client-details.html"> <span class="sub-item">Client Details</span> </a> </li>
-                <li class="active"> <a href="contract.html"> <span class="sub-item">Contracts</span> </a> </li>
-                <li> <a href="license.html"> <span class="sub-item">License</span> </a> </li>
-                <li> <a href="client-attendance.html"> <span class="sub-item">Attendance</span> </a> </li>
-                <li> <a href="billing.html"> <span class="sub-item">Billing</span> </a> </li>
-                <li> <a href="receipt.html"> <span class="sub-item">Receipts</span> </a> </li>
+                <li> <a href="/client-details"> <span class="sub-item">Client Details</span> </a> </li>
+                <li class="active"> <a href="/contracts"> <span class="sub-item">Contracts</span> </a> </li>
+                <li> <a href="/licenses"> <span class="sub-item">License</span> </a> </li>
+                <li> <a href="/client-attendance"> <span class="sub-item">Attendance</span> </a> </li>
+                <li> <a href="/billing"> <span class="sub-item">Billing</span> </a> </li>
+                <li> <a href="/receipts"> <span class="sub-item">Receipts</span> </a> </li>
               </ul>
             </div>
           </li>
@@ -152,7 +152,7 @@
          <div class="panel-header">
         <div class="page-header">
          <h4 class="page-title">Contract</h4>
-           <div class="ml-md-auto py-2 py-md-0"> <a href="add-new-contract.html" id="" target="_self" class="btn btn-warning btn-sm"><i class="fa fa-user-plus"></i> Add New Contract</a></div>
+           <div class="ml-md-auto py-2 py-md-0"> <a href="/add-contract" id="" target="_self" class="btn btn-warning btn-sm"><i class="fa fa-user-plus"></i> Add New Contract</a></div>
         </div>
       </div>
         <div class="row">
@@ -171,7 +171,7 @@
         <th>Actions</th>
       </tr>
     </thead>
-    <tbody>
+    <tbody id="contractTableBody">
       <tr>
         <td>ESS0080</td>
         <td>SHEELA FOAM LIMITED</td>
@@ -289,58 +289,79 @@
     </footer>
   </div>
 </div>
-<script src="js/jquery.3.2.1.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/jquery-ui.min.js"></script>
-<script src="js/jquery.scrollbar.min.js"></script>
-<script src="js/layout.min.js"></script>
-<script src="js/datatables.min.js"></script>
-<script >
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/jquery-ui.min.js"></script>
+<script src="/js/jquery.scrollbar.min.js"></script>
+<script src="/js/layout.min.js"></script>
+<script src="/js/datatables.min.js"></script>
+<script>
 $(document).ready(function() {
-$('#basic-datatables').DataTable({
-});
-
-$('#multi-filter-select').DataTable( {
-"pageLength": 5,
-initComplete: function () {
-this.api().columns().every( function () {
-var column = this;
-var select = $('<select class="form-control"><option value=""></option></select>')
-.appendTo( $(column.footer()).empty() )
-.on( 'change', function () {
-var val = $.fn.dataTable.util.escapeRegex(
-$(this).val()
-);
-
-column
-.search( val ? '^'+val+'$' : '', true, false )
-.draw();
-} );
-
-column.data().unique().sort().each( function ( d, j ) {
-select.append( '<option value="'+d+'">'+d+'</option>' )
-} );
-} );
-}
-});
-
-// Add Row
-$('#add-row').DataTable({
-"pageLength": 5,
-});
-
-var action = '<td> <div class="form-button-action"> <button type="button" data-toggle="tooltip" title="" class="btn btn-link btn-primary btn-lg" data-original-title="Edit Task"> <i class="fa fa-edit"></i> </button> <button type="button" data-toggle="tooltip" title="" class="btn btn-link btn-danger" data-original-title="Remove"> <i class="fa fa-times"></i> </button> </div> </td>';
-
-$('#addRowButton').click(function() {
-$('#add-row').dataTable().fnAddData([
-$("#addName").val(),
-$("#addPosition").val(),
-$("#addOffice").val(),
-action
-]);
-$('#addRowModal').modal('hide');
-
-});
+    // Load contracts from API
+    loadContracts();
+    
+    function loadContracts() {
+        $.ajax({
+            url: '/api/contracts',
+            method: 'GET',
+            success: function(response) {
+                console.log('Contracts API Response:', response);
+                if (response.success) {
+                    const contracts = response.contracts || [];
+                    const tbody = $('#contractTableBody');
+                    tbody.empty();
+                    
+                    if (contracts.length === 0) {
+                        tbody.append('<tr><td colspan="6" class="text-center">No contracts found. Click "Add New Contract" to add one.</td></tr>');
+                    } else {
+                        contracts.forEach((contract) => {
+                            const row = `
+                                <tr>
+                                    <td>${contract.client_id || ''}</td>
+                                    <td>${contract.client_name || ''}</td>
+                                    <td>${contract.contract_id || ''}</td>
+                                    <td>${contract.start_date || ''}</td>
+                                    <td>${contract.end_date || ''}</td>
+                                    <td>
+                                        <a href="#" class="btn-view" data-id="${contract.id}" title="View"><i class="fa fa-eye"></i></a>
+                                        <a href="#" class="btn-edit" data-id="${contract.id}" title="Edit"><i class="fas fa-user-edit"></i></a>
+                                    </td>
+                                </tr>
+                            `;
+                            tbody.append(row);
+                        });
+                    }
+                    
+                    // Initialize DataTable after data is loaded
+                    if ($.fn.DataTable.isDataTable('#basic-datatables')) {
+                        $('#basic-datatables').DataTable().destroy();
+                    }
+                    $('#basic-datatables').DataTable({
+                        "pageLength": 10,
+                        "order": [[0, "asc"]]
+                    });
+                } else {
+                    alert('Error loading contracts: ' + response.message);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error loading contracts:', error);
+                alert('Error loading contracts. Check console for details.');
+            }
+        });
+    }
+    
+    // View contract
+    $(document).on('click', '.btn-view', function(e) {
+        e.preventDefault();
+        alert('View functionality - coming soon!');
+    });
+    
+    // Edit contract
+    $(document).on('click', '.btn-edit', function(e) {
+        e.preventDefault();
+        alert('Edit functionality - coming soon!');
+    });
 });
 </script>
 

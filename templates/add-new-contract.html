@@ -4,16 +4,16 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <title>Nkaizen Consulting Services</title>
 <meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
-<link rel="shortcut icon" href="images/favicon.ico">
-<link rel="stylesheet" href="css/bootstrap.min.css">
-<link rel="stylesheet" href="css/layout.min.css">
-<link rel="stylesheet" href="css/fonts.min.css">
+<link rel="shortcut icon" href="/images/favicon.ico">
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/layout.min.css">
+<link rel="stylesheet" href="/css/fonts.min.css">
 </head>
 <body>
 <div class="wrapper">
   <!-- Header -->
   <div class="main-header">
-    <div class="logo-header" data-background-color="white"> <a href="index.html" class="logo"> <img src="images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> </a>
+    <div class="logo-header" data-background-color="white"> <a href="/dashboard" class="logo"> <img src="/images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> </a>
       <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"> <i class="icon-menu"></i> </span> </button>
       <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
       <div class="nav-toggle">
@@ -59,18 +59,18 @@
               <li> <a class="see-all" href="javascript:void(0);">See all notifications<i class="fa fa-angle-right"></i> </a> </li>
             </ul>
           </li>
-          <li><span class="text-muted m-2"> Damodhar Reddy, Admin</span> </li>
+          <li><span class="text-muted m-2"> {{ user.first_name }} {{ user.last_name }}, {{ user.role }}</span> </li>
           <li class="nav-item dropdown hidden-caret"> <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
-            <div class="avatar-sm"> <img src="images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
+            <div class="avatar-sm"> <img src="/images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
             </a>
             <ul class="dropdown-menu dropdown-user animated fadeIn">
               <div class="dropdown-user-scroll scrollbar-outer">
                 <li>
                   <div class="user-box">
-                    <div class="avatar-lg"><img src="images/profile.png" alt="image profile" class="avatar-img rounded"></div>
+                    <div class="avatar-lg"><img src="/images/profile.png" alt="image profile" class="avatar-img rounded"></div>
                     <div class="u-text">
-                      <h4>Damodhar</h4>
-                      <p class="text-muted">Damodhar@gmail.com</p>
+                      <h4>{{ user.first_name }} {{ user.last_name }}</h4>
+                      <p class="text-muted">{{ user.email }}</p>
                       <a href="profile.html" class="btn btn-xs btn-warning btn-sm">View Profile</a> </div>
                   </div>
                 </li>
@@ -96,7 +96,7 @@
     <div class="sidebar-wrapper scrollbar scrollbar-inner">
       <div class="sidebar-content">
         <ul class="nav nav-primary">
-          <li class="nav-item "><a href="dashboard.html"><i class="fas fa-chart-line"></i>
+          <li class="nav-item "><a href="/dashboard"><i class="fas fa-chart-line"></i>
             <p>Dashboard</p>
             </a> </li>
           <li class="nav-item "> <a data-toggle="collapse" href="#base"> <i class="fas fa-layer-group"></i>
@@ -104,10 +104,10 @@
             <span class="caret"></span> </a>
             <div class="collapse " id="base">
               <ul class="nav nav-collapse">
-                <li> <a href="emp-details.html"> <span class="sub-item">Employees Details </span> </a> </li>
-                <li> <a href="attendance.html"> <span class="sub-item">Attendence </span> </a> </li>
-                <li> <a href="loans.html"> <span class="sub-item">Loans</span> </a> </li>
-                <li> <a href="payslip.html"> <span class="sub-item">Payslip</span> </a> </li>
+                <li> <a href="/emp-details"> <span class="sub-item">Employees Details </span> </a> </li>
+                <li> <a href="/attendance"> <span class="sub-item">Attendence </span> </a> </li>
+                <li> <a href="/loans"> <span class="sub-item">Loans</span> </a> </li>
+                <li> <a href="/payslip"> <span class="sub-item">Payslip</span> </a> </li>
               </ul>
             </div>
           </li>
@@ -116,12 +116,12 @@
             <span class="caret"></span> </a>
             <div class="collapse show" id="sidebarLayouts">
               <ul class="nav nav-collapse">
-                <li> <a href="client-details.html"> <span class="sub-item">Client Details</span> </a> </li>
-                <li class="active"> <a href="contract.html"> <span class="sub-item">Contracts</span> </a> </li>
-                <li> <a href="license.html"> <span class="sub-item">License</span> </a> </li>
-                <li> <a href="client-attendance.html"> <span class="sub-item">Attendance</span> </a> </li>
-                <li> <a href="billing.html"> <span class="sub-item">Billing</span> </a> </li>
-                <li> <a href="receipt.html"> <span class="sub-item">Receipts</span> </a> </li>
+                <li> <a href="/client-details"> <span class="sub-item">Client Details</span> </a> </li>
+                <li class="active"> <a href="/contracts"> <span class="sub-item">Contracts</span> </a> </li>
+                <li> <a href="/licenses"> <span class="sub-item">License</span> </a> </li>
+                <li> <a href="/client-attendance"> <span class="sub-item">Attendance</span> </a> </li>
+                <li> <a href="/billing"> <span class="sub-item">Billing</span> </a> </li>
+                <li> <a href="/receipts"> <span class="sub-item">Receipts</span> </a> </li>
               </ul>
             </div>
           </li>
@@ -171,11 +171,11 @@
                       <div class="col-md-6 col-lg-3">
                         <div class="form-group">
                           <label>Client Name</label>
-                          <input id="txtClientName" name="txtClientName" type="text"   tabindex="" class="form-control form-control-sm">
+                          <input id="client_name" name="client_name" type="text" readonly tabindex="" class="form-control form-control-sm">
                         </div>
                         <div class="form-group">
                           <label>Ending Date <span class="txt-red">*</span> </label>
-                          <input id="txtDob" name="txtDob" type="date" tabindex=" " class="form-control form-control-sm">
+                          <input id="end_date" name="end_date" type="date" tabindex=" " class="form-control form-control-sm">
                         </div>
                         <div class="form-group">
                           <label>Billing Dates</label>
@@ -258,7 +258,7 @@
                       <div class="col-md-6 col-lg-3">
                         <div class="form-group">
                           <label>Starting Date <span class="txt-red">*</span> </label>
-                          <input id="txtDob" name="txtDob" type="date" tabindex=" " class="form-control form-control-sm">
+                          <input id="start_date" name="start_date" type="date" tabindex=" " class="form-control form-control-sm">
                         </div>
                         <div class="form-group">
                           <label>Validity Date <span class="txt-red">*</span> </label>
@@ -267,7 +267,7 @@
                         <div class="m-3"></div>
                         <div class="form-group">
                           <label>Contract Id <span class="txt-red">*</span></label>
-                          <input name="txtcontractid" type="text" readonly="readonly" id="txtcontractid" tabindex=" " class="form-control form-control-sm"></div>
+                          <input name="contract_id" type="text" readonly="readonly" id="contract_id" tabindex=" " placeholder="Auto-generated" class="form-control form-control-sm"></div>
                       </div>
                     </div>
                     <div class="ml-md-auto py-2 py-md-0 pull-right"> <a href="#" id="" target="_self" class="btn btn-info btn-sm"><i class="fa fa-user-plus"></i> Renewal </a> <a href="#" id="" target="_self" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Clone</a>  <a href="#" id="" target="_self" class="btn btn-info btn-sm"><i class="fa fa-user-plus"></i> Next </a> <a href="#" id="" target="_self" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</a> </div>  
@@ -411,6 +411,14 @@
                                 <div class="form-group">
                                  <input id="ChkRCM" type="checkbox" name="ChkRCM"> <label>RCM</label>
                                  <textarea name="txtRCMText" rows="2" cols="20" id="txtRCMText" placeholder="RCM Text" tabindex="" class="form-control form-control-sm"></textarea>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-12">
+                                <div class="ml-md-auto py-2 py-md-0 pull-right">
+                                  <a href="#" class="btn btn-info btn-sm"><i class="fa fa-arrow-right"></i> Next</a>
+                                  <a href="#" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</a>
                                 </div>
                               </div>
                             </div>
@@ -646,7 +654,7 @@
 	</select>
                         </div>
                       </div>
-                      <div class="ml-md-auto py-2 py-md-0 pull-right"> <a href="#" id="" target="_self" class="btn btn-info btn-sm"><i class="fa fa-user-plus"></i> Save </a> <a href="#" id="" target="_self" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</a>    </div>
+                      <div class="ml-md-auto py-2 py-md-0 pull-right"> <a href="#" id="" target="_self" class="btn btn-info btn-sm"><i class="fa fa-user-plus"></i> Save </a> <a href="#" id="" target="_self" class="btn btn-warning btn-sm"><i class="fa fa-arrow-right"></i> Next</a> <a href="#" id="" target="_self" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</a>    </div>
                     </div>
                   </div>
                   <div class="tab-pane fade" id="pills-proof" role="tabpanel" aria-labelledby="pills-proof-tab">
@@ -733,6 +741,15 @@
                           <label>
                           <input class="form-check-input" type="checkbox" value="">
                           Visible</label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-12">
+                        <div class="ml-md-auto py-2 py-md-0 pull-right">
+                          <a href="#" class="btn btn-info btn-sm"><i class="fa fa-save"></i> Save</a>
+                          <a href="#" class="btn btn-warning btn-sm"><i class="fa fa-arrow-right"></i> Next</a>
+                          <a href="#" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</a>
                         </div>
                       </div>
                     </div>
@@ -1151,6 +1168,14 @@
                       </table>
                       
                     </div>
+                    <div class="row">
+                      <div class="col-12">
+                        <div class="ml-md-auto py-2 py-md-0 pull-right">
+                          <a href="#" class="btn btn-info btn-sm"><i class="fa fa-save"></i> Save</a>
+                          <a href="#" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</a>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   
                 </div>
@@ -1173,10 +1198,169 @@
     </footer>
   </div>
 </div>
-<script src="js/jquery.3.2.1.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/jquery-ui.min.js"></script>
-<script src="js/jquery.scrollbar.min.js"></script>
-<script src="js/layout.min.js"></script>
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/jquery-ui.min.js"></script>
+<script src="/js/jquery.scrollbar.min.js"></script>
+<script src="/js/layout.min.js"></script>
+<script>
+$(document).ready(function() {
+    // Load clients into dropdown
+    loadClients();
+    
+    function loadClients() {
+        $.ajax({
+            url: '/api/clients',
+            method: 'GET',
+            success: function(response) {
+                if (response.success) {
+                    const clients = response.clients || [];
+                    const dropdown = $('#ddlTitle'); // Using actual ID from HTML
+                    dropdown.empty();
+                    dropdown.append('<option value="">--Select Client--</option>');
+                    
+                    clients.forEach(client => {
+                        dropdown.append(`<option value="${client.client_id}" data-name="${client.client_name}">${client.client_id} - ${client.client_name}</option>`);
+                    });
+                }
+            },
+            error: function(error) {
+                console.error('Error loading clients:', error);
+            }
+        });
+    }
+    
+    // When client is selected, populate client name
+    $('#ddlTitle').change(function() {
+        const selectedOption = $(this).find('option:selected');
+        const clientName = selectedOption.data('name');
+        $('#client_name').val(clientName || '');
+    });
+    
+    // Find all save buttons and add click handler
+    $('a:contains("Save")').click(function(e) {
+        e.preventDefault();
+        saveContract();
+    });
+    
+    // Renewal button - saves and stays on page
+    $('a:contains("Renewal")').click(function(e) {
+        e.preventDefault();
+        saveContract(true); // Pass true to stay on page
+    });
+    
+    // Clone button - placeholder
+    $('a:contains("Clone")').click(function(e) {
+        e.preventDefault();
+        alert('Clone functionality - coming soon! This will duplicate the current contract.');
+    });
+    
+    // Next button - moves to next tab
+    $('a:contains("Next")').click(function(e) {
+        e.preventDefault();
+        // Find current active tab and move to next
+        const activeTab = $('.nav-pills .nav-link.active');
+        const nextTab = activeTab.parent().next().find('.nav-link');
+        if (nextTab.length > 0) {
+            nextTab.click();
+        } else {
+            alert('You are on the last tab. Click Save to complete.');
+        }
+    });
+    
+    function saveContract(stayOnPage) {
+        // Collect form data - using actual field IDs from HTML
+        const contractData = {
+            clientId: $('#ddlTitle').val(), // Actual ID in HTML
+            clientName: $('#client_name').val(),
+            startingDate: $('#start_date').val(),
+            endingDate: $('#end_date').val(),
+            validityDate: $('#end_date').val(), // Using end date as validity
+            billingDates: $('#ddlbilldates').val() || '1st To 1st',
+            paysheetDates: $('#ddlPaySheetDates').val() || '1st To 1st',
+            typeOfWork: $('#ddltypeofwork').val() || 'S',
+            paymentType: 'Client',
+            wagesType: 'Lumpsum',
+            bgAmount: parseFloat($('#txtBGAmount').val()) || 0,
+            materialCost: parseFloat($('#txtMaterial').val()) || 0,
+            machineryCost: parseFloat($('#txtMachinary').val()) || 0,
+            serviceDesc: $('#txtservicedesc').val() || 'Service Charge',
+            serviceCharge: 0,
+            contractDescription: '',
+            invoiceDescription: '',
+            gstType: 'CGST/SGST',
+            gstSpl: 'No',
+            gstSplPercent: 0
+        };
+        
+        console.log('Contract Data:', contractData); // Debug log
+        
+        // Validation
+        if (!contractData.clientId || contractData.clientId === '' || contractData.clientId === '--Select Client--') {
+            alert('Please select a client');
+            $('#ddlTitle').focus();
+            return;
+        }
+        
+        if (!contractData.startingDate) {
+            alert('Please enter starting date');
+            $('#start_date').focus();
+            return;
+        }
+        
+        if (!contractData.endingDate) {
+            alert('Please enter ending date');
+            $('#end_date').focus();
+            return;
+        }
+        
+        // Send data to API
+        $.ajax({
+            url: '/api/contracts',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(contractData),
+            success: function(response) {
+                if (response.success) {
+                    if (stayOnPage) {
+                        // Renewal mode - stay on page and keep form data
+                        $('#contract_id').val(response.contractId);
+                        alert('Contract saved successfully! Contract ID: ' + response.contractId + '\n\nYou can now modify dates/details for a renewal.');
+                    } else {
+                        // Normal save - redirect to contracts page
+                        alert('Contract added successfully! Contract ID: ' + response.contractId);
+                        window.location.href = '/contracts';
+                    }
+                } else {
+                    alert('Error: ' + response.message);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error saving contract:', error);
+                console.error('Response:', xhr.responseText);
+                
+                // Try to parse error message from server
+                let errorMessage = 'Error saving contract. Please try again.';
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    if (response.message) {
+                        errorMessage = response.message;
+                    }
+                } catch (e) {
+                    // If parsing fails, use default message
+                }
+                
+                alert(errorMessage);
+            }
+        });
+    }
+    
+    // Cancel button
+    $('a:contains("Cancel")').click(function(e) {
+        e.preventDefault();
+        window.location.href = '/contracts';
+    });
+});
+</script>
 </body>
 </html>

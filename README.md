@@ -794,3 +794,183 @@ For issues or questions, refer to this documentation or check the Flask server l
 
 Proprietary - Nkaizen Consulting Services  
 All rights reserved.
+
+
+---
+
+## Deployment Guide
+
+### Option 1: Deploy to Render (Free)
+
+1. **Push to GitHub:**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+   git push -u origin main
+   ```
+
+2. **Deploy on Render:**
+   - Go to [render.com](https://render.com)
+   - Sign up/Login with GitHub
+   - Click "New +" → "Web Service"
+   - Connect your GitHub repository
+   - Configure:
+     - **Name**: nkaizen-employee-management
+     - **Environment**: Python 3
+     - **Build Command**: `pip install -r requirements.txt`
+     - **Start Command**: `python app.py`
+   - Click "Create Web Service"
+   - Your app will be live at: `https://your-app-name.onrender.com`
+
+### Option 2: Deploy to PythonAnywhere (Free)
+
+1. **Sign up at [pythonanywhere.com](https://www.pythonanywhere.com)**
+
+2. **Upload your code:**
+   - Use "Files" tab to upload your project
+   - Or clone from GitHub
+
+3. **Install dependencies:**
+   ```bash
+   pip install --user flask flask-cors reportlab pillow
+   ```
+
+4. **Configure Web App:**
+   - Go to "Web" tab
+   - Click "Add a new web app"
+   - Choose "Flask"
+   - Set source code directory
+   - Edit WSGI configuration file
+
+5. **Reload and access your app**
+
+### Option 3: Deploy to Heroku
+
+1. **Create `Procfile`:**
+   ```
+   web: python app.py
+   ```
+
+2. **Push to GitHub and connect to Heroku:**
+   - Create Heroku account
+   - Create new app
+   - Connect GitHub repository
+   - Enable automatic deploys
+   - Your app will be live at: `https://your-app-name.herokuapp.com`
+
+### Option 4: Deploy to Railway (Free)
+
+1. **Push to GitHub**
+
+2. **Deploy on Railway:**
+   - Go to [railway.app](https://railway.app)
+   - Sign up with GitHub
+   - Click "New Project" → "Deploy from GitHub repo"
+   - Select your repository
+   - Railway auto-detects Python and deploys
+   - Your app will be live with a generated URL
+
+### Important Notes for Public Deployment
+
+⚠️ **Security Considerations:**
+
+1. **Change the secret key** in `app.py`:
+   ```python
+   app.secret_key = os.environ.get('SECRET_KEY', 'your-random-secret-key-here')
+   ```
+
+2. **Use environment variables** for sensitive data
+
+3. **Enable HTTPS** (most platforms provide this automatically)
+
+4. **Add rate limiting** to prevent abuse
+
+5. **Use a production database** (PostgreSQL instead of SQLite for production)
+
+6. **Set DEBUG=False** for production:
+   ```python
+   app.run(debug=False, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
+   ```
+
+### Environment Variables
+
+For production, set these environment variables:
+- `SECRET_KEY`: Random secret key for session encryption
+- `PORT`: Port number (usually provided by hosting platform)
+- `DATABASE_URL`: Database connection string (if using PostgreSQL)
+
+---
+
+## Quick Start for GitHub
+
+```bash
+# Navigate to project directory
+cd "Web Application"
+
+# Initialize git repository
+git init
+
+# Add all files
+git add .
+
+# Commit
+git commit -m "Initial commit: Nkaizen Employee Management System"
+
+# Create repository on GitHub (via web interface)
+# Then connect and push:
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git branch -M main
+git push -u origin main
+```
+
+---
+
+## Testing Locally Before Deployment
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Run the application
+python app.py
+
+# Access at http://localhost:5000
+```
+
+---
+
+## Recommended: Use Production WSGI Server
+
+For production, use Gunicorn instead of Flask's built-in server:
+
+1. **Add to requirements.txt:**
+   ```
+   gunicorn==21.2.0
+   ```
+
+2. **Update start command:**
+   ```bash
+   gunicorn app:app
+   ```
+
+3. **Or create `Procfile`:**
+   ```
+   web: gunicorn app:app
+   ```
+
+---
+
+## Support
+
+For issues or questions:
+- Check the [README.md](README.md) documentation
+- Review the [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md)
+- Check Flask server logs for errors
+
+---
+
+## License
+
+Proprietary - Nkaizen Consulting Services

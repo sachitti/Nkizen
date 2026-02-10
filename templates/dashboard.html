@@ -87,16 +87,16 @@
           </a>
           <div class="collapse" id="sidebarLayouts">
             <ul class="nav nav-collapse">
-              <li><a href="client-details.html"><span class="sub-item">Client Details</span></a></li>
-              <li><a href="contract.html"><span class="sub-item">Contracts</span></a></li>
-              <li><a href="license.html"><span class="sub-item">License</span></a></li>
-              <li><a href="client-attendance.html"><span class="sub-item">Attendance</span></a></li>
-              <li><a href="billing.html"><span class="sub-item">Billing</span></a></li>
-              <li><a href="receipt.html"><span class="sub-item">Receipts</span></a></li>
+              <li><a href="/client-details"><span class="sub-item">Client Details</span></a></li>
+              <li><a href="/contracts"><span class="sub-item">Contracts</span></a></li>
+              <li><a href="/licenses"><span class="sub-item">License</span></a></li>
+              <li><a href="/client-attendance"><span class="sub-item">Attendance</span></a></li>
+              <li><a href="/billing"><span class="sub-item">Billing</span></a></li>
+              <li><a href="/receipts"><span class="sub-item">Receipts</span></a></li>
             </ul>
           </div>
         </li>
-        <li class="nav-item"><a href="inventory.html"><i class="fa fa-list-alt"></i>
+        <li class="nav-item"><a href="/inventory"><i class="fa fa-list-alt"></i>
           <p>Inventory</p>
           </a> 
         </li>
@@ -267,14 +267,43 @@
 <script>
 // Check if user is logged in
 window.onload = function() {
+    // First check sessionStorage
     const userStr = sessionStorage.getItem('user');
-    if (!userStr) {
-        window.location.href = '/login';
-        return;
+    
+    if (userStr) {
+        // User data exists in sessionStorage
+        const user = JSON.parse(userStr);
+        updateUserInfo(user);
+    } else {
+        // Check Flask session via API
+        fetch('/api/session')
+            .then(response => response.json())
+            .then(data => {
+                if (!data.logged_in) {
+                    window.location.href = '/login';
+                    return;
+                }
+                
+                // Store in sessionStorage for future use
+                const user = {
+                    user_id: data.user_id,
+                    first_name: data.first_name,
+                    last_name: data.last_name,
+                    office_email: data.email,
+                    state: data.state,
+                    branch_name: data.branch_name
+                };
+                sessionStorage.setItem('user', JSON.stringify(user));
+                updateUserInfo(user);
+            })
+            .catch(error => {
+                console.error('Session check failed:', error);
+                window.location.href = '/login';
+            });
     }
-    
-    const user = JSON.parse(userStr);
-    
+};
+
+function updateUserInfo(user) {
     // Update header
     document.getElementById('userDisplayName').textContent = user.first_name + ' ' + user.last_name;
     document.getElementById('userName').textContent = user.first_name + ' ' + user.last_name;
@@ -286,11 +315,17 @@ window.onload = function() {
     document.getElementById('infoEmail').textContent = user.office_email || 'N/A';
     document.getElementById('infoState').textContent = user.state || 'N/A';
     document.getElementById('infoBranch').textContent = user.branch_name || 'N/A';
-};
+}
 
 function logout() {
     sessionStorage.removeItem('user');
-    window.location.href = '/login';
+    fetch('/logout', { method: 'POST' })
+        .then(() => {
+            window.location.href = '/login';
+        })
+        .catch(() => {
+            window.location.href = '/login';
+        });
 }
 </script>
 </body>

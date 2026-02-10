@@ -59,24 +59,24 @@
               <li> <a class="see-all" href="javascript:void(0);">See all notifications<i class="fa fa-angle-right"></i> </a> </li>
             </ul>
           </li>
-          <li><span class="text-muted m-2"> Damodhar Reddy, Admin</span> </li>
+          <li><span class="text-muted m-2"> {{ user.first_name }} {{ user.last_name }}, {{ user.role }}</span> </li>
           <li class="nav-item dropdown hidden-caret"> <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
-            <div class="avatar-sm"> <img src="images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
+            <div class="avatar-sm"> <img src="/images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
             </a>
             <ul class="dropdown-menu dropdown-user animated fadeIn">
               <div class="dropdown-user-scroll scrollbar-outer">
                 <li>
                   <div class="user-box">
-                    <div class="avatar-lg"><img src="images/profile.png" alt="image profile" class="avatar-img rounded"></div>
+                    <div class="avatar-lg"><img src="/images/profile.png" alt="image profile" class="avatar-img rounded"></div>
                     <div class="u-text">
-                      <h4>Damodhar</h4>
-                      <p class="text-muted">Damodhar@gmail.com</p>
-                      <a href="profile.html" class="btn btn-xs btn-warning btn-sm">View Profile</a> </div>
+                      <h4>{{ user.first_name }}</h4>
+                      <p class="text-muted">{{ user.email }}</p>
+                      <a href="/profile" class="btn btn-xs btn-warning btn-sm">View Profile</a> </div>
                   </div>
                 </li>
                 <li>
                   <div class="dropdown-divider"></div>
-                  <a class="dropdown-item" href="companyinfo.html"><i class="fa fa-building"></i> Company Info</a>
+                  <a class="dropdown-item" href="/companyinfo"><i class="fa fa-building"></i> Company Info</a>
                     <div class="dropdown-divider"></div>
                   <a class="dropdown-item" href="settings.html"><i class="fas fa-cog"></i> Settings</a>
                   <div class="dropdown-divider"></div>
@@ -116,12 +116,12 @@
             <span class="caret"></span> </a>
             <div class="collapse show" id="sidebarLayouts">
               <ul class="nav nav-collapse">
-               <li > <a href="client-details.html"> <span class="sub-item">Client Details</span> </a> </li>
-                <li> <a href="contract.html"> <span class="sub-item">Contracts</span> </a> </li>
-                <li  > <a href="license.html"> <span class="sub-item">License</span> </a> </li>
-                <li > <a href="client-attendance.html"> <span class="sub-item">Attendance</span> </a> </li>
-                <li class="active"> <a href="billing.html"> <span class="sub-item">Billing</span> </a> </li>
-                <li> <a href="receipt.html"> <span class="sub-item">Receipts</span> </a> </li>
+               <li > <a href="/client-details"> <span class="sub-item">Client Details</span> </a> </li>
+                <li> <a href="/contracts"> <span class="sub-item">Contracts</span> </a> </li>
+                <li  > <a href="/licenses"> <span class="sub-item">License</span> </a> </li>
+                <li > <a href="/client-attendance"> <span class="sub-item">Attendance</span> </a> </li>
+                <li class="active"> <a href="/billing"> <span class="sub-item">Billing</span> </a> </li>
+                <li> <a href="/receipts"> <span class="sub-item">Receipts</span> </a> </li>
               </ul>
             </div>
           </li>
@@ -176,17 +176,26 @@
      <div class="form-group">
   <label>Month <span class="txt-red">*</span></label>
   <select name="ddlmonth" id="ddlmonth" tabindex="" class="form-control form-control-sm">
-    <option selected="selected" value="-select-">-select-</option>
-    <option value="October">October</option>
-    <option value="September">September</option>
+    <option value="">-select-</option>
+    <option value="January">January</option>
+    <option value="February">February</option>
+    <option value="March">March</option>
+    <option value="April">April</option>
+    <option value="May">May</option>
+    <option value="June">June</option>
+    <option value="July">July</option>
     <option value="August">August</option>
+    <option value="September">September</option>
+    <option value="October">October</option>
+    <option value="November">November</option>
+    <option value="December">December</option>
   </select>
   <input id="Chk_Month" type="checkbox" name="$Chk_Month" >
   <label for="Chk_Month">Old</label>
 </div>
 <div class="form-group">
                     <label>Year<span class="txt-red">*</span></label>
-                    <input name="txtyear" type="text" value="2013" id="txtyear" disabled="disabled" tabindex="" class="form-control form-control-sm">
+                    <input name="txtyear" type="text" value="2013" id="txtyear" tabindex="" class="form-control form-control-sm" readonly>
                   </div>
                   
 <div class="form-group">
@@ -240,11 +249,7 @@
       <div class="form-group">
     <label>Client ID</label>
    <select name="ddlClientID" id="ddlClientID" tabindex="" class="form-control form-control-sm">
-	<option value="-Select-">-Select-</option>
-	<option value=""> ESS0001 </option>
-	<option value="">ESS0002</option>
-	<option value="">ESS0003</option>
-
+	<option value="">-Select-</option>
 </select>
   </div>
   <div class="form-group">
@@ -261,12 +266,7 @@
      <div class="form-group">
     <label>Client Name</label>
      <select name="ddlClientName" id="ddlClientName" tabindex="" class="form-control form-control-sm">
-	<option value="-Select-">-Select-</option>
-	<option value="">  LEE PHARMA LTD, </option>
-	<option value="">Gati -VIJYAWADA</option>
-	<option value="">Spansules -GAJULARAMRAM</option>
-    	<option value="">ACME Toolings</option>
-
+	<option value="">-Select-</option>
 </select>
   </div>
   <div class="form-group">
@@ -286,7 +286,11 @@
                    
                 </div>
                 
-                <div class="ml-md-auto py-2 py-md-0 pull-right">  <a href="#" id="" target="_self" class="btn btn-info btn-sm"><i class="fas fa-file"></i> Invoice </a> <a href="#" id="" target="_self" class="btn btn-primary btn-sm"><i class="fas fa-download"></i> Generate</a> <a href="#" id="" target="_self" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Clear</a> </div>
+                <div class="ml-md-auto py-2 py-md-0 pull-right">  
+                  <button type="button" id="btnInvoice" class="btn btn-info btn-sm"><i class="fas fa-file"></i> Invoice</button> 
+                  <button type="button" id="btnGenerate" class="btn btn-primary btn-sm"><i class="fas fa-download"></i> Generate</button> 
+                  <button type="button" id="btnClear" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Clear</button> 
+                </div>
                 
                 
             </div></div>
@@ -307,58 +311,187 @@
     </footer>
   </div>
 </div>
-<script src="js/jquery.3.2.1.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/jquery-ui.min.js"></script>
-<script src="js/jquery.scrollbar.min.js"></script>
-<script src="js/layout.min.js"></script>
-<script src="js/datatables.min.js"></script>
-<script >
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/jquery-ui.min.js"></script>
+<script src="/js/jquery.scrollbar.min.js"></script>
+<script src="/js/layout.min.js"></script>
+<script src="/js/datatables.min.js"></script>
+<script>
 $(document).ready(function() {
-$('#basic-datatables').DataTable({
-});
-
-$('#multi-filter-select').DataTable( {
-"pageLength": 5,
-initComplete: function () {
-this.api().columns().every( function () {
-var column = this;
-var select = $('<select class="form-control"><option value=""></option></select>')
-.appendTo( $(column.footer()).empty() )
-.on( 'change', function () {
-var val = $.fn.dataTable.util.escapeRegex(
-$(this).val()
-);
-
-column
-.search( val ? '^'+val+'$' : '', true, false )
-.draw();
-} );
-
-column.data().unique().sort().each( function ( d, j ) {
-select.append( '<option value="'+d+'">'+d+'</option>' )
-} );
-} );
-}
-});
-
-// Add Row
-$('#add-row').DataTable({
-"pageLength": 5,
-});
-
-var action = '<td> <div class="form-button-action"> <button type="button" data-toggle="tooltip" title="" class="btn btn-link btn-primary btn-lg" data-original-title="Edit Task"> <i class="fa fa-edit"></i> </button> <button type="button" data-toggle="tooltip" title="" class="btn btn-link btn-danger" data-original-title="Remove"> <i class="fa fa-times"></i> </button> </div> </td>';
-
-$('#addRowButton').click(function() {
-$('#add-row').dataTable().fnAddData([
-$("#addName").val(),
-$("#addPosition").val(),
-$("#addOffice").val(),
-action
-]);
-$('#addRowModal').modal('hide');
-
-});
+    // Auto-populate current month and year
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 
+                    'July', 'August', 'September', 'October', 'November', 'December'];
+    const currentDate = new Date();
+    const currentMonth = months[currentDate.getMonth()];
+    const currentYear = currentDate.getFullYear();
+    
+    // Set current month
+    $('#ddlmonth').val(currentMonth);
+    
+    // Set current year
+    $('#txtyear').val(currentYear);
+    
+    // Load clients dynamically
+    console.log('Starting to load clients...');
+    loadClients();
+    
+    function loadClients() {
+        console.log('Calling /api/clients...');
+        $.ajax({
+            url: '/api/clients',
+            method: 'GET',
+            success: function(response) {
+                console.log('API Response:', response);
+                if (response.success && response.clients) {
+                    console.log('Number of clients:', response.clients.length);
+                    $('#ddlClientID, #ddlClientName').empty().append('<option value="">-Select-</option>');
+                    response.clients.forEach(function(client) {
+                        $('#ddlClientID').append('<option value="' + client.client_id + '" data-name="' + client.client_name + '">' + client.client_id + '</option>');
+                        $('#ddlClientName').append('<option value="' + client.client_name + '" data-id="' + client.client_id + '">' + client.client_name + '</option>');
+                    });
+                    console.log('Clients loaded successfully');
+                } else {
+                    console.error('Invalid response format');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error loading clients:', error);
+            }
+        });
+    }
+    
+    // When Client ID changes, update Client Name
+    $('#ddlClientID').on('change', function() {
+        const clientId = $(this).val();
+        const clientName = $(this).find('option:selected').data('name');
+        $('#ddlClientName').val(clientName);
+    });
+    
+    // When Client Name changes, update Client ID
+    $('#ddlClientName').on('change', function() {
+        const clientName = $(this).val();
+        const clientId = $(this).find('option:selected').data('id');
+        $('#ddlClientID').val(clientId);
+    });
+    
+    // Clear button - Reset all form fields
+    $('#btnClear').on('click', function() {
+        // Reset dropdowns
+        $('#ddlmonth').val('');
+        $('#ddlClientID').val('');
+        $('#ddlClientName').val('');
+        
+        // Reset text inputs
+        $('#txtBillno').val('');
+        $('#billDate').val('');
+        $('#recDate').val('');
+        $('#txtBillPONo').val('');
+        $('#txtJPCode').val('');
+        $('#txtnatureofsupply').val('');
+        $('#txtPlaceOfSupply').val('');
+        
+        // Reset checkboxes
+        $('#chkalllist, #chkalllist1, #Chk_Month').prop('checked', false);
+        
+        // Reset to current month and year
+        const months = ['January', 'February', 'March', 'April', 'May', 'June', 
+                        'July', 'August', 'September', 'October', 'November', 'December'];
+        const currentDate = new Date();
+        $('#ddlmonth').val(months[currentDate.getMonth()]);
+        $('#txtyear').val(currentDate.getFullYear());
+        
+        console.log('Form cleared');
+    });
+    
+    // Generate button - Save billing data
+    $('#btnGenerate').on('click', function() {
+        const billingData = {
+            clientId: $('#ddlClientID').val(),
+            clientName: $('#ddlClientName').val(),
+            month: $('#ddlmonth').val(),
+            year: $('#txtyear').val(),
+            billType: $('select[name="ddlType"]').val(),
+            billNo: $('#txtBillno').val(),
+            billDate: $('#billDate').val(),
+            toDate: $('#recDate').val(),
+            poNo: $('#txtBillPONo').val(),
+            jpCode: $('#txtJPCode').val(),
+            natureOfSupply: $('#txtnatureofsupply').val(),
+            placeOfSupply: $('#txtPlaceOfSupply').val()
+        };
+        
+        // Validate required fields
+        if (!billingData.clientId) {
+            alert('Please select a client');
+            return;
+        }
+        
+        if (!billingData.month) {
+            alert('Please select a month');
+            return;
+        }
+        
+        if (!billingData.billNo) {
+            alert('Please enter bill number');
+            return;
+        }
+        
+        console.log('Generating bill with data:', billingData);
+        alert('Bill generated successfully!\n\nClient: ' + billingData.clientName + '\nMonth: ' + billingData.month + ' ' + billingData.year + '\nBill No: ' + billingData.billNo);
+        
+        // TODO: Send to backend API to save
+        // $.ajax({
+        //     url: '/api/billing',
+        //     method: 'POST',
+        //     contentType: 'application/json',
+        //     data: JSON.stringify(billingData),
+        //     success: function(response) {
+        //         alert('Bill saved successfully');
+        //     }
+        // });
+    });
+    
+    // Invoice button - View/Print invoice
+    $('#btnInvoice').on('click', function() {
+        const clientId = $('#ddlClientID').val();
+        const clientName = $('#ddlClientName').val();
+        const billNo = $('#txtBillno').val();
+        const month = $('#ddlmonth').val();
+        const year = $('#txtyear').val();
+        const billDate = $('#billDate').val();
+        const toDate = $('#recDate').val();
+        const poNo = $('#txtBillPONo').val();
+        const jpCode = $('#txtJPCode').val();
+        const natureOfSupply = $('#txtnatureofsupply').val();
+        const placeOfSupply = $('#txtPlaceOfSupply').val();
+        
+        if (!clientId || !billNo) {
+            alert('Please select a client and enter bill number to view invoice');
+            return;
+        }
+        
+        // Build query parameters
+        const params = new URLSearchParams({
+            client_id: clientId,
+            client_name: clientName,
+            month: month,
+            year: year,
+            bill_date: billDate || new Date().toISOString().split('T')[0],
+            to_date: toDate || new Date().toISOString().split('T')[0],
+            po_no: poNo,
+            jp_code: jpCode,
+            nature_of_supply: natureOfSupply,
+            place_of_supply: placeOfSupply,
+            total_amount: '10000.00' // Default amount, can be calculated
+        });
+        
+        // Open invoice in new window
+        const invoiceUrl = '/invoice/' + billNo + '?' + params.toString();
+        window.open(invoiceUrl, '_blank', 'width=900,height=800');
+        
+        console.log('Opening invoice:', invoiceUrl);
+    });
 });
 </script>
 

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice - {{ invoice.bill_no }}</title>
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<style>
+    @media print {
+        .no-print { display: none; }
+        body { margin: 0; }
+    }
+    
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+    
+    .invoice-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        padding: 30px;
+        border: 1px solid #ddd;
+    }
+    
+    .invoice-header {
+        text-align: center;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #333;
+        padding-bottom: 20px;
+    }
+    
+    .company-name {
+        font-size: 28px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 5px;
+    }
+    
+    .invoice-title {
+        font-size: 24px;
+        color: #666;
+        margin-top: 10px;
+    }
+    
+    .invoice-details {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+    }
+    
+    .detail-section {
+        flex: 1;
+    }
+    
+    .detail-section h4 {
+        color: #333;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+    }
+    
+    .detail-row {
+        margin-bottom: 5px;
+    }
+    
+    .detail-label {
+        font-weight: bold;
+        display: inline-block;
+        width: 120px;
+    }
+    
+    .invoice-table {
+        width: 100%;
+        margin-bottom: 30px;
+        border-collapse: collapse;
+    }
+    
+    .invoice-table th {
+        background-color: #333;
+        color: white;
+        padding: 12px;
+        text-align: left;
+        border: 1px solid #333;
+    }
+    
+    .invoice-table td {
+        padding: 10px;
+        border: 1px solid #ddd;
+    }
+    
+    .invoice-table tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    
+    .total-section {
+        text-align: right;
+        margin-top: 20px;
+    }
+    
+    .total-row {
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+    
+    .total-label {
+        display: inline-block;
+        width: 150px;
+        font-weight: bold;
+    }
+    
+    .total-amount {
+        display: inline-block;
+        width: 150px;
+        text-align: right;
+    }
+    
+    .grand-total {
+        font-size: 20px;
+        color: #333;
+        border-top: 2px solid #333;
+        padding-top: 10px;
+        margin-top: 10px;
+    }
+    
+    .footer {
+        margin-top: 50px;
+        text-align: center;
+        color: #666;
+        font-size: 12px;
+        border-top: 1px solid #ddd;
+        padding-top: 20px;
+    }
+    
+    .print-button {
+        margin-bottom: 20px;
+    }
+</style>
+</head>
+<body>
+<div class="no-print print-button text-center">
+    <button onclick="window.print()" class="btn btn-primary btn-lg">
+        <i class="fas fa-print"></i> Print Invoice
+    </button>
+    <button onclick="window.close()" class="btn btn-secondary btn-lg">
+        <i class="fas fa-times"></i> Close
+    </button>
+</div>
+
+<div class="invoice-container">
+    <div class="invoice-header">
+        <div class="company-name">NKAIZEN CONSULTING SERVICES</div>
+        <div>Security & Facility Management Services</div>
+        <div class="invoice-title">TAX INVOICE</div>
+    </div>
+    
+    <div class="invoice-details">
+        <div class="detail-section">
+            <h4>Bill To:</h4>
+            <div class="detail-row">
+                <span class="detail-label">Client Name:</span>
+                <span>{{ invoice.client_name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Client ID:</span>
+                <span>{{ invoice.client_id }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">GSTIN:</span>
+                <span>{{ invoice.gstin or 'N/A' }}</span>
+            </div>
+        </div>
+        
+        <div class="detail-section">
+            <h4>Invoice Details:</h4>
+            <div class="detail-row">
+                <span class="detail-label">Invoice No:</span>
+                <span>{{ invoice.bill_no }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Invoice Date:</span>
+                <span>{{ invoice.bill_date }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Period:</span>
+                <span>{{ invoice.month }} {{ invoice.year }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">PO Number:</span>
+                <span>{{ invoice.po_no or 'N/A' }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <table class="invoice-table">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Description</th>
+                <th>HSN/SAC</th>
+                <th>Quantity</th>
+                <th>Rate</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Security Services for {{ invoice.month }} {{ invoice.year }}</td>
+                <td>{{ invoice.jp_code or '998599' }}</td>
+                <td>1</td>
+                <td>{{ invoice.total_amount or '0.00' }}</td>
+                <td>{{ invoice.total_amount or '0.00' }}</td>
+            </tr>
+            <tr>
+                <td colspan="5" style="text-align: right; font-weight: bold;">Subtotal:</td>
+                <td>{{ invoice.total_amount or '0.00' }}</td>
+            </tr>
+            <tr>
+                <td colspan="5" style="text-align: right; font-weight: bold;">CGST @ 9%:</td>
+                <td>{{ '%.2f'|format((invoice.total_amount|float * 0.09) if invoice.total_amount else 0) }}</td>
+            </tr>
+            <tr>
+                <td colspan="5" style="text-align: right; font-weight: bold;">SGST @ 9%:</td>
+                <td>{{ '%.2f'|format((invoice.total_amount|float * 0.09) if invoice.total_amount else 0) }}</td>
+            </tr>
+            <tr style="background-color: #f0f0f0;">
+                <td colspan="5" style="text-align: right; font-weight: bold; font-size: 18px;">Grand Total:</td>
+                <td style="font-weight: bold; font-size: 18px;">{{ '%.2f'|format((invoice.total_amount|float * 1.18) if invoice.total_amount else 0) }}</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div style="margin-top: 30px;">
+        <p><strong>Nature of Supply:</strong> {{ invoice.nature_of_supply or 'Service' }}</p>
+        <p><strong>Place of Supply:</strong> {{ invoice.place_of_supply or 'N/A' }}</p>
+    </div>
+    
+    <div style="margin-top: 50px;">
+        <div style="text-align: right;">
+            <p><strong>For NKAIZEN CONSULTING SERVICES</strong></p>
+            <br><br>
+            <p>_______________________</p>
+            <p>Authorized Signatory</p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Thank you for your business!</p>
+        <p>This is a computer-generated invoice and does not require a signature.</p>
+    </div>
+</div>
+
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+</body>
+</html>

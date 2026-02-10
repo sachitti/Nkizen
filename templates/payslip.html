@@ -111,16 +111,16 @@
             <span class="caret"></span> </a>
             <div class="collapse" id="sidebarLayouts">
               <ul class="nav nav-collapse">
-               <li> <a href="client-details.html"> <span class="sub-item">Client Details</span> </a> </li>
-                <li> <a href="contract.html"> <span class="sub-item">Contracts</span> </a> </li>
-                <li> <a href="license.html"> <span class="sub-item">License</span> </a> </li>
-                <li> <a href="attendance.html"> <span class="sub-item">Attendance</span> </a> </li>
-                <li> <a href="billing.html"> <span class="sub-item">Billing</span> </a> </li>
-                <li> <a href="receipt.html"> <span class="sub-item">Receipts</span> </a> </li>
+               <li> <a href="/client-details"> <span class="sub-item">Client Details</span> </a> </li>
+                <li> <a href="/contracts"> <span class="sub-item">Contracts</span> </a> </li>
+                <li> <a href="/licenses"> <span class="sub-item">License</span> </a> </li>
+                <li> <a href="/client-attendance"> <span class="sub-item">Attendance</span> </a> </li>
+                <li> <a href="/billing"> <span class="sub-item">Billing</span> </a> </li>
+                <li> <a href="/receipts"> <span class="sub-item">Receipts</span> </a> </li>
               </ul>
             </div>
           </li>
-          <li class="nav-item"><a href="inventory.html"><i class="fa fa-list-alt"></i>
+          <li class="nav-item"><a href="/inventory"><i class="fa fa-list-alt"></i>
             <p>Inventroy</p>
             </a> </li>
           <li class="nav-item"> <a data-toggle="collapse" href="#tables"> <i class="fas fa-file-pdf"></i>
@@ -194,11 +194,13 @@
                   <div class="col-md-6 col-lg-3">
                     <div class="form-group">
                       <label>Client ID</label>
-                      <input type="text" name="txtClientId" id="txtClientId" class="form-control form-control-sm" placeholder="Optional">
+                      <select name="txtClientId" id="txtClientId" class="form-control form-control-sm">
+                        <option value="">--All Clients--</option>
+                      </select>
                     </div>
                     <div class="form-group">
                       <label>Client Name</label>
-                      <input type="text" name="txtClientName" id="txtClientName" class="form-control form-control-sm" placeholder="Optional">
+                      <input type="text" name="txtClientName" id="txtClientName" class="form-control form-control-sm" placeholder="Auto-filled" readonly>
                     </div>
                   </div>
                   <div class="col-md-6 col-lg-3">
@@ -292,13 +294,56 @@ $(document).ready(function() {
             window.location.href = '/';
         });
 
+    // Load clients for dropdown
+    loadClients();
+    
     // Load existing payslips
     loadPayslips();
     
     // Set current year
     const currentYear = new Date().getFullYear();
     $('#ddlyear').val(currentYear);
+    
+    // Client dropdown change handler
+    $('#txtClientId').on('change', function() {
+        const clientId = $(this).val();
+        if (clientId) {
+            const selectedOption = $(this).find('option:selected');
+            const clientName = selectedOption.data('name');
+            $('#txtClientName').val(clientName || '');
+        } else {
+            $('#txtClientName').val('');
+        }
+    });
 });
+
+// Load clients for dropdown
+function loadClients() {
+    fetch('/api/clients')
+        .then(response => response.json())
+        .then(data => {
+            console.log('Clients data:', data);
+            const clientSelect = $('#txtClientId');
+            clientSelect.empty();
+            clientSelect.append('<option value="">--All Clients--</option>');
+            
+            const clients = data.clients || [];
+            
+            if (clients.length === 0) {
+                console.warn('No clients found in database');
+                return;
+            }
+            
+            clients.forEach(client => {
+                clientSelect.append(`<option value="${client.client_id}" data-name="${client.client_name}">${client.client_id} - ${client.client_name}</option>`);
+            });
+            
+            console.log('Clients loaded:', clients.length);
+        })
+        .catch(error => {
+            console.error('Error loading clients:', error);
+        });
+}
 
 // Load payslips
 function loadPayslips() {

@@ -4,16 +4,16 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <title>Nkaizen Consulting Services</title>
 <meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
-<link rel="shortcut icon" href="images/favicon.ico">
-<link rel="stylesheet" href="css/bootstrap.min.css">
-<link rel="stylesheet" href="css/layout.min.css">
-<link rel="stylesheet" href="css/fonts.min.css">
+<link rel="shortcut icon" href="/images/favicon.ico">
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/layout.min.css">
+<link rel="stylesheet" href="/css/fonts.min.css">
 </head>
 <body>
 <div class="wrapper">
   <!-- Header -->
   <div class="main-header">
-    <div class="logo-header" data-background-color="white"> <a href="index.html" class="logo"> <img src="images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> </a>
+    <div class="logo-header" data-background-color="white"> <a href="/dashboard" class="logo"> <img src="/images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> </a>
       <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"> <i class="icon-menu"></i> </span> </button>
       <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
       <div class="nav-toggle">
@@ -48,7 +48,7 @@
                     <div class="notif-icon notif-success"> <i class="fa fa-comment"></i> </div>
                     <div class="notif-content"> <span class="block"> commented on Admin </span> <span class="time">12 minutes ago</span> </div>
                     </a> <a href="#">
-                    <div class="notif-img"> <img src="images/profile2.jpg" alt="Img Profile"> </div>
+                    <div class="notif-img"> <img src="/images/profile2.jpg" alt="Img Profile"> </div>
                     <div class="notif-content"> <span class="block"> send messages to you </span> <span class="time">12 minutes ago</span> </div>
                     </a> <a href="#">
                     <div class="notif-icon notif-danger"> <i class="fa fa-heart"></i> </div>
@@ -59,18 +59,18 @@
               <li> <a class="see-all" href="javascript:void(0);">See all notifications<i class="fa fa-angle-right"></i> </a> </li>
             </ul>
           </li>
-          <li><span class="text-muted m-2"> Damodhar Reddy, Admin</span> </li>
+          <li><span class="text-muted m-2"> {{ user.first_name }} {{ user.last_name }}, {{ user.role }}</span> </li>
           <li class="nav-item dropdown hidden-caret"> <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
-            <div class="avatar-sm"> <img src="images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
+            <div class="avatar-sm"> <img src="/images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
             </a>
             <ul class="dropdown-menu dropdown-user animated fadeIn">
               <div class="dropdown-user-scroll scrollbar-outer">
                 <li>
                   <div class="user-box">
-                    <div class="avatar-lg"><img src="images/profile.png" alt="image profile" class="avatar-img rounded"></div>
+                    <div class="avatar-lg"><img src="/images/profile.png" alt="image profile" class="avatar-img rounded"></div>
                     <div class="u-text">
-                      <h4>Damodhar</h4>
-                      <p class="text-muted">Damodhar@gmail.com</p>
+                      <h4>{{ user.first_name }} {{ user.last_name }}</h4>
+                      <p class="text-muted">{{ user.email }}</p>
                       <a href="profile.html" class="btn btn-xs btn-warning btn-sm">View Profile</a> </div>
                   </div>
                 </li>
@@ -96,7 +96,7 @@
     <div class="sidebar-wrapper scrollbar scrollbar-inner">
       <div class="sidebar-content">
         <ul class="nav nav-primary">
-          <li class="nav-item "><a href="dashboard.html"><i class="fas fa-chart-line"></i>
+          <li class="nav-item "><a href="/dashboard"><i class="fas fa-chart-line"></i>
             <p>Dashboard</p>
             </a> </li>
           <li class="nav-item "> <a data-toggle="collapse" href="#base"> <i class="fas fa-layer-group"></i>
@@ -104,10 +104,10 @@
             <span class="caret"></span> </a>
             <div class="collapse " id="base">
               <ul class="nav nav-collapse">
-                <li > <a href="emp-details.html"> <span class="sub-item">Employees Details </span> </a> </li>
-                <li > <a href="attendance.html"> <span class="sub-item">Attendence </span> </a> </li>
-                <li > <a href="loans.html"> <span class="sub-item">Loans</span> </a> </li>
-                <li > <a href="payslip.html"> <span class="sub-item">Payslip</span> </a> </li>
+                <li > <a href="/emp-details"> <span class="sub-item">Employees Details </span> </a> </li>
+                <li > <a href="/attendance"> <span class="sub-item">Attendence </span> </a> </li>
+                <li > <a href="/loans"> <span class="sub-item">Loans</span> </a> </li>
+                <li > <a href="/payslip"> <span class="sub-item">Payslip</span> </a> </li>
               </ul>
             </div>
           </li>
@@ -116,12 +116,12 @@
             <span class="caret"></span> </a>
             <div class="collapse show" id="sidebarLayouts">
               <ul class="nav nav-collapse">
-                <li class="active"> <a href="client-details.html"> <span class="sub-item">Client Details</span> </a> </li>
-                <li> <a href="contract.html"> <span class="sub-item">Contracts</span> </a> </li>
-                <li> <a href="license.html"> <span class="sub-item">License</span> </a> </li>
-                <li> <a href="client-attendance.html"> <span class="sub-item">Attendance</span> </a> </li>
-                <li> <a href="billing.html"> <span class="sub-item">Billing</span> </a> </li>
-                <li> <a href="receipt.html"> <span class="sub-item">Receipts</span> </a> </li>
+                <li class="active"> <a href="/client-details"> <span class="sub-item">Client Details</span> </a> </li>
+                <li> <a href="/contracts"> <span class="sub-item">Contracts</span> </a> </li>
+                <li> <a href="/licenses"> <span class="sub-item">License</span> </a> </li>
+                <li> <a href="/client-attendance"> <span class="sub-item">Attendance</span> </a> </li>
+                <li> <a href="/billing"> <span class="sub-item">Billing</span> </a> </li>
+                <li> <a href="/receipts"> <span class="sub-item">Receipts</span> </a> </li>
               </ul>
             </div>
           </li>
@@ -153,7 +153,7 @@
         <div class="panel-header">
           <div class="page-header">
             <h4 class="page-title">Add New Client </h4>
-            <div class="ml-md-auto py-2 py-md-0"> <a href="addemp.html" id="" target="_self" class="btn btn-warning btn-sm"><i class="fa fa-user-plus"></i> Add New Client</a></div>
+            <div class="ml-md-auto py-2 py-md-0"> <a href="/add-client" id="" target="_self" class="btn btn-warning btn-sm"><i class="fa fa-user-plus"></i> Add New Client</a></div>
           </div>
         </div>
         <div class="row">
@@ -165,18 +165,18 @@
                   <div class="col-md-6 col-lg-3">
                     <div class="form-group">
                       <label>Client ID</label>
-                     <input name="" type="text" value="ESS0145"  readonly="readonly" id="" tabindex="" class="form-control form-control-sm">
+                     <input name="client_id" type="text" value="Auto-generated"  readonly="readonly" id="client_id" tabindex="" class="form-control form-control-sm" placeholder="Will be auto-generated">
                     </div>
                     
                     <div class="form-group">
                       <label>Contact Person</label>
-                     <input name="" type="text"  id="" tabindex="" class="form-control form-control-sm">
+                     <input name="contact_person" type="text"  id="contact_person" tabindex="" class="form-control form-control-sm">
                     </div>
                     
                      
                      <div class="form-group">
                      <label>Email-ID</label>
-                     <input name="temailid" type="text"   id="xtemailid" tabindex="" class="form-control form-control-sm">
+                     <input name="email_id" type="text"   id="email_id" tabindex="" class="form-control form-control-sm">
                     </div>
                     <div class="form-group">
                      <label>Billing Details - 1</label>
@@ -185,7 +185,7 @@
                     
                     <div class="form-group">
                      <label>State</label>
-                    <select name="ddlstate"  id="ddlstate" tabindex="" class="form-control form-control-sm">
+                    <select name="state"  id="state" tabindex="" class="form-control form-control-sm">
 	<option selected="selected" value="0">-Select-</option>
 	<option value="33">Andaman &amp; Nicobar Islands</option>
 	<option value="1">Andhra Pradesh</option>
@@ -316,7 +316,7 @@
                   <div class="col-md-6 col-lg-3">
                     <div class="form-group">
                       <label>Name</label>
-                    <input name="" type="text" maxlength="200" id="" tabindex="" class="form-control form-control-sm">
+                    <input name="client_name" type="text" maxlength="200" id="client_name" tabindex="" class="form-control form-control-sm">
                     </div>
                     
                     <div class="form-group">
@@ -422,7 +422,7 @@
                     </div>
                      <div class="form-group">
                      <label>CC</label>
-                     <input name="txtcc" type="text"   id="txtcc" tabindex="" class="form-control form-control-sm">
+                     <input name="cc" type="text"   id="txtcc" tabindex="" class="form-control form-control-sm">
                     </div>
                     
                     <div class="form-group">
@@ -590,11 +590,11 @@
                   <div class="col-md-6 col-lg-3">
                     <div class="form-group">
                       <label>Short Name<span class="txt-red">*</span></label>
-                      <input name="" type="text" maxlength="" id="" tabindex="" class="form-control form-control-sm">
+                      <input name="short_name" type="text" maxlength="" id="short_name" tabindex="" class="form-control form-control-sm">
                     </div>
                     <div class="form-group">
                       <label>Phone No(s) </label>
-                     <input name="txtphonenumbers" type="text"  id="txtphonenumbers" tabindex="" class="form-control form-control-sm">
+                     <input name="phone_numbers" type="text"  id="phone_numbers" tabindex="" class="form-control form-control-sm">
                     </div>
                     
                     <div class="form-group">
@@ -715,11 +715,11 @@
                     
                     <div class="form-group">
                       <label>Landline No</label>
-                    <input name="txtpin" type="text"  id="txtpin" tabindex="" class="form-control form-control-sm">
+                    <input name="landline_no" type="text"  id="landline_no" tabindex="" class="form-control form-control-sm">
                     </div>
                     <div class="form-group">
                       <label>Fax No.</label>
-                    <input name="txtfaxno" type="text"  id="txtfaxno" tabindex="" class="form-control form-control-sm">
+                    <input name="fax_no" type="text"  id="txtfaxno" tabindex="" class="form-control form-control-sm">
                      
                     </div>
                     <div class="form-group">
@@ -763,7 +763,7 @@
                   </div>
                 </div>
                 <div class="row pull-right">
-                  <div class=" m-2  pull-right"> <a href="#" id="" target="_self" class="btn btn-info btn-sm"><i class="fas fa-save"></i> Save</a> <a href="#" id="" target="_self" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</a> </div>
+                  <div class=" m-2  pull-right"> <a href="#" id="btnSaveClient" target="_self" class="btn btn-info btn-sm"><i class="fas fa-save"></i> Save</a> <a href="/client-details" id="btnCancel" target="_self" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</a> </div>
                 </div>
               </div>
             </div>
@@ -784,10 +784,101 @@
     </footer>
   </div>
 </div>
-<script src="js/jquery.3.2.1.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/jquery-ui.min.js"></script>
-<script src="js/jquery.scrollbar.min.js"></script>
-<script src="js/layout.min.js"></script>
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/jquery-ui.min.js"></script>
+<script src="/js/jquery.scrollbar.min.js"></script>
+<script src="/js/layout.min.js"></script>
+<script>
+$(document).ready(function() {
+    // Save client button click handler
+    $('#btnSaveClient').click(function(e) {
+        e.preventDefault();
+        
+        // Collect form data - using camelCase to match API expectations
+        const clientData = {
+            clientName: $('#client_name').val().trim(),
+            shortName: $('#short_name').val().trim(),
+            contactPerson: $('#contact_person').val().trim(),
+            phoneNumbers: $('#phone_numbers').val().trim(),
+            landlineNo: $('#landline_no').val().trim(),
+            emailId: $('#email_id').val().trim(),
+            faxNo: $('#txtfaxno').val().trim(),
+            cc: $('#txtcc').val().trim(),
+            ourGstin: $('#ddlOurGSTIN').val(),
+            state: $('#state option:selected').text(),
+            stateCode: $('#ddlStateCode').val(),
+            gstinUniqueId: $('#txtGSTUniqueID').val().trim(),
+            panNo: $('#txtBilltoPanno').val().trim(),
+            billingLine1: $('input[name="txtchno"]').eq(0).val().trim(),
+            billingLine2: $('input[name="txtchno"]').eq(1).val().trim(),
+            billingLine3: $('input[name="txtchno"]').eq(2).val().trim(),
+            billingLine4: $('input[name="txtchno"]').eq(3).val().trim(),
+            shipToLine1: $('#txtShipToLine1').val().trim(),
+            shipToLine2: $('#txtShipToLine2').val().trim(),
+            shipToLine3: $('#txtShipToLine3').val().trim(),
+            shipToLine4: $('#txtShipToLine4').val().trim(),
+            shipToState: $('#ddlShipToSate option:selected').text(),
+            shipToStateCode: $('#dlShipToStateCode').val(),
+            shipToGstin: $('#txtShipToGSTIN').val().trim(),
+            shipToPanNo: $('input[name="txtShipToGSTIN"]').eq(1).val().trim(),
+            buyersOrderNo: $('#txtBuyerOrderNo').val().trim(),
+            ptState: $('#ddlPTState option:selected').text(),
+            lwfState: $('#ddlLWFState option:selected').text(),
+            esiBranch: $('#ddlEsibranch').val(),
+            pfBranch: $('#ddlPFbranch').val(),
+            location: $('#ddllocation').val().trim(),
+            branch: $('#ddlBranch option:selected').text(),
+            city: $('#ddlBranch option:selected').text(), // Using branch as city for now
+            bankName: $('#txtBankName').val().trim(),
+            bankBranch: $('#txtBankbranch').val().trim(),
+            bankAccountNo: $('#txtBankAccountno').val().trim(),
+            bankDetails: $('#ddlBank').val(),
+            ifscCode: $('#txtIFSCcode').val().trim(),
+            personDesignation: $('#ddldesgn option:selected').text(),
+            segment: $('select[name=""]').eq(0).val(),
+            status: 'Active'
+        };
+        
+        // Basic validation
+        if (!clientData.clientName) {
+            alert('Please enter Client Name');
+            $('#client_name').focus();
+            return;
+        }
+        
+        if (!clientData.shortName) {
+            alert('Please enter Short Name');
+            $('#short_name').focus();
+            return;
+        }
+        
+        // Show loading state
+        $('#btnSaveClient').html('<i class="fas fa-spinner fa-spin"></i> Saving...').prop('disabled', true);
+        
+        // Send data to API
+        $.ajax({
+            url: '/api/clients',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(clientData),
+            success: function(response) {
+                if (response.success) {
+                    alert('Client added successfully! Client ID: ' + response.clientId);
+                    window.location.href = '/client-details';
+                } else {
+                    alert('Error: ' + response.message);
+                    $('#btnSaveClient').html('<i class="fas fa-save"></i> Save').prop('disabled', false);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error saving client:', error);
+                alert('Error saving client. Please try again.');
+                $('#btnSaveClient').html('<i class="fas fa-save"></i> Save').prop('disabled', false);
+            }
+        });
+    });
+});
+</script>
 </body>
 </html>

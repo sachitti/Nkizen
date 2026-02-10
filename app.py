@@ -15,34 +15,67 @@ import os
 
 app = Flask(__name__, static_folder='.', static_url_path='')
 app.url_map.strict_slashes = False
-app.secret_key = 'nkaizen-consulting-secret-key-2024'  # Change this to a random secret key
+# Use environment variable for secret key in production
+app.secret_key = os.environ.get('SECRET_KEY', 'nkaizen-consulting-secret-key-2024')
 CORS(app, supports_credentials=True)
 
 # Database configuration
 DATABASE = 'users.db'
 
 @app.before_request
+def block_static_html():
+    """Block direct access to static HTML files"""
+    if request.path.endswith('.html'):
+        from flask import redirect
+        # Allow inventory HTML files temporarily
+        if request.path.startswith('/inv-'):
+            return None
+        # Allow specific template files that don't have Flask routes yet
+        allowed_static = ['/terms.html', '/privacy.html']
+        if request.path in allowed_static:
+            return None
+        # Redirect all other .html files to login
+        return redirect('/login')
+
+@app.before_request
 def handle_emp_salary_route():
-    """Ensure /emp-salary, /attendance, /loans, and /payslip routes to Flask template, not static file"""
+    """Ensure routes to Flask template, not static file"""
+    # Employee routes
     if request.path == '/emp-salary' or request.path == '/emp-salary/':
-        return None  # Let Flask handle it through the route
+        return None
     if request.path == '/attendance' or request.path == '/attendance/':
-        return None  # Let Flask handle it through the route
+        return None
     if request.path == '/loans' or request.path == '/loans/':
-        return None  # Let Flask handle it through the route
+        return None
     if request.path == '/payslip' or request.path == '/payslip/':
-        return None  # Let Flask handle it through the route
+        return None
+    
+    # Client routes
+    if request.path == '/client-details' or request.path == '/client-details/':
+        return None
+    if request.path == '/add-client' or request.path == '/add-client/':
+        return None
+    if request.path == '/contracts' or request.path == '/contracts/':
+        return None
+    if request.path == '/add-contract' or request.path == '/add-contract/':
+        return None
+    if request.path == '/client-attendance' or request.path == '/client-attendance/':
+        return None
+    if request.path == '/billing' or request.path == '/billing/':
+        return None
+    if request.path == '/receipts' or request.path == '/receipts/':
+        return None
+    if request.path == '/add-receipt' or request.path == '/add-receipt/':
+        return None
+    
+    # Redirect old HTML paths
     if request.path == '/empsal.html':
-        # Redirect empsal.html to the Flask route
         return render_template('emp-salary.html')
     if request.path == '/attendance.html':
-        # Redirect attendance.html to the Flask route
         return render_template('attendance.html')
     if request.path == '/loans.html':
-        # Redirect loans.html to the Flask route
         return render_template('loans.html')
     if request.path == '/payslip.html':
-        # Redirect payslip.html to the Flask route
         return render_template('payslip.html')
 
 def get_db():
@@ -213,6 +246,176 @@ def init_db():
             generated_by TEXT,
             generated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (emp_id) REFERENCES employees(emp_id)
+        )
+    ''')
+    
+    # Clients table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS clients (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            client_id TEXT UNIQUE NOT NULL,
+            client_name TEXT NOT NULL,
+            short_name TEXT,
+            contact_person TEXT,
+            person_designation TEXT,
+            phone_numbers TEXT,
+            email_id TEXT,
+            cc TEXT,
+            our_gstin TEXT,
+            billing_line1 TEXT,
+            billing_line2 TEXT,
+            billing_line3 TEXT,
+            state TEXT,
+            state_code TEXT,
+            gstin_unique_id TEXT,
+            ship_to_line1 TEXT,
+            ship_to_line2 TEXT,
+            ship_to_line3 TEXT,
+            ship_to_state TEXT,
+            ship_to_state_code TEXT,
+            ship_to_gstin TEXT,
+            pt_state TEXT,
+            lwf_state TEXT,
+            buyers_order_no TEXT,
+            esi_branch TEXT,
+            location TEXT,
+            bank_name TEXT,
+            bank_branch TEXT,
+            city TEXT,
+            status TEXT DEFAULT 'Active',
+            created_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
+    
+    # Contracts table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS contracts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            contract_id TEXT UNIQUE NOT NULL,
+            client_id TEXT NOT NULL,
+            client_name TEXT,
+            starting_date TEXT,
+            ending_date TEXT,
+            validity_date TEXT,
+            billing_dates TEXT,
+            paysheet_dates TEXT,
+            type_of_work TEXT,
+            payment_type TEXT,
+            wages_type TEXT,
+            bg_amount REAL DEFAULT 0,
+            material_cost REAL DEFAULT 0,
+            machinery_cost REAL DEFAULT 0,
+            service_desc TEXT,
+            service_charge REAL DEFAULT 0,
+            contract_description TEXT,
+            invoice_description TEXT,
+            gst_type TEXT,
+            gst_spl TEXT,
+            gst_spl_percent REAL DEFAULT 0,
+            status TEXT DEFAULT 'Active',
+            created_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (client_id) REFERENCES clients(client_id)
+        )
+    ''')
+    
+    # Client Attendance table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS client_attendance (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            client_id TEXT NOT NULL,
+            client_name TEXT,
+            contract_id TEXT,
+            month TEXT,
+            year TEXT,
+            ot_type TEXT,
+            attendance_mode TEXT,
+            phone_no TEXT,
+            contact_person TEXT,
+            created_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (client_id) REFERENCES clients(client_id)
+        )
+    ''')
+    
+    # Billing table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS billing (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            bill_no TEXT UNIQUE NOT NULL,
+            client_id TEXT NOT NULL,
+            client_name TEXT,
+            month TEXT,
+            year TEXT,
+            bill_type TEXT,
+            bill_date TEXT,
+            to_date TEXT,
+            po_no TEXT,
+            jp_code TEXT,
+            nature_of_supply TEXT,
+            place_of_supply TEXT,
+            total_amount REAL DEFAULT 0,
+            status TEXT DEFAULT 'Generated',
+            created_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (client_id) REFERENCES clients(client_id)
+        )
+    ''')
+    
+    # Receipts table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS receipts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            receipt_no TEXT UNIQUE NOT NULL,
+            client_id TEXT NOT NULL,
+            client_name TEXT,
+            amount REAL NOT NULL,
+            received_mode TEXT,
+            received_date TEXT,
+            dd_cheque_no TEXT,
+            dd_cheque_date TEXT,
+            bank_name TEXT,
+            extra_amount REAL DEFAULT 0,
+            status TEXT DEFAULT 'Received',
+            created_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (client_id) REFERENCES clients(client_id)
+        )
+    ''')
+    
+    # Licenses table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS licenses (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            license_no TEXT UNIQUE NOT NULL,
+            client_id TEXT NOT NULL,
+            client_name TEXT,
+            location TEXT,
+            start_date TEXT,
+            end_date TEXT,
+            status TEXT DEFAULT 'Active',
+            created_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (client_id) REFERENCES clients(client_id)
+        )
+    ''')
+    
+    # Inventory Items table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS inventory_items (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            item_id TEXT UNIQUE NOT NULL,
+            item_name TEXT NOT NULL,
+            brand TEXT,
+            category TEXT,
+            hsn_number TEXT,
+            gst_percent REAL DEFAULT 0,
+            unit TEXT,
+            description TEXT,
+            status TEXT DEFAULT 'Active',
+            created_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     ''')
     
@@ -497,7 +700,13 @@ def dashboard():
 @app.route('/emp-details')
 def emp_details():
     """Serve the employee details page"""
-    return render_template('emp-details.html')
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('emp-details.html', user=user_data)
 
 @app.route('/emp-salary')
 def emp_salary():
@@ -767,7 +976,13 @@ def add_salary_structure():
 @app.route('/attendance')
 def attendance():
     """Serve the attendance page"""
-    return render_template('attendance.html')
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('attendance.html', user=user_data)
 
 @app.route('/api/attendance', methods=['GET'])
 def get_attendance():
@@ -938,7 +1153,13 @@ def delete_attendance(attendance_id):
 @app.route('/loans')
 def loans():
     """Serve the loans page"""
-    return render_template('loans.html')
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('loans.html', user=user_data)
 
 @app.route('/api/loans', methods=['GET'])
 def get_loans():
@@ -1076,7 +1297,13 @@ def delete_loan(loan_id):
 @app.route('/payslip')
 def payslip():
     """Serve the payslip page"""
-    return render_template('payslip.html')
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('payslip.html', user=user_data)
 
 @app.route('/api/payslips', methods=['GET'])
 def get_payslips():
@@ -1446,9 +1673,659 @@ def download_payslips():
         traceback.print_exc()
         return jsonify({'success': False, 'message': f'Server error: {str(e)}'}), 500
 
+
+# ==================== CLIENT MANAGEMENT ROUTES ====================
+
+@app.route('/client-details')
+def client_details():
+    """Serve client details page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('client-details.html', user=user_data)
+
+@app.route('/test-clients')
+def test_clients():
+    """Test page for debugging"""
+    return render_template('test-clients.html')
+
+@app.route('/add-client')
+def add_client():
+    """Serve add client page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('add-client.html', user=user_data)
+
+@app.route('/api/clients', methods=['GET'])
+def get_clients():
+    """Get all clients"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM clients ORDER BY created_at DESC')
+        clients = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        return jsonify({'success': True, 'clients': clients})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/clients', methods=['POST'])
+def add_client_api():
+    """Add new client"""
+    try:
+        data = request.json
+        
+        # Generate client ID (ESS + 4 random digits)
+        import random
+        client_id = f"ESS{random.randint(1000, 9999):04d}"
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        cursor.execute('''
+            INSERT INTO clients (
+                client_id, client_name, short_name, contact_person, person_designation,
+                phone_numbers, email_id, cc, our_gstin, billing_line1, billing_line2,
+                billing_line3, state, state_code, gstin_unique_id, ship_to_line1,
+                ship_to_line2, ship_to_line3, ship_to_state, ship_to_state_code,
+                ship_to_gstin, pt_state, lwf_state, buyers_order_no, esi_branch,
+                location, bank_name, bank_branch, city, created_by
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            client_id, data.get('clientName'), data.get('shortName'),
+            data.get('contactPerson'), data.get('personDesignation'),
+            data.get('phoneNumbers'), data.get('emailId'), data.get('cc'),
+            data.get('ourGstin'), data.get('billingLine1'), data.get('billingLine2'),
+            data.get('billingLine3'), data.get('state'), data.get('stateCode'),
+            data.get('gstinUniqueId'), data.get('shipToLine1'), data.get('shipToLine2'),
+            data.get('shipToLine3'), data.get('shipToState'), data.get('shipToStateCode'),
+            data.get('shipToGstin'), data.get('ptState'), data.get('lwfState'),
+            data.get('buyersOrderNo'), data.get('esiBranch'), data.get('location'),
+            data.get('bankName'), data.get('bankBranch'), data.get('city'),
+            session.get('user_id', 'system')
+        ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({'success': True, 'message': 'Client added successfully', 'clientId': client_id})
+    
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/clients/<int:client_id>', methods=['DELETE'])
+def delete_client(client_id):
+    """Delete client"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('DELETE FROM clients WHERE id = ?', (client_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({'success': True, 'message': 'Client deleted successfully'})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+# ==================== CONTRACT ROUTES ====================
+
+@app.route('/contracts')
+def contracts():
+    """Serve contracts page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('contract.html', user=user_data)
+
+@app.route('/add-contract')
+def add_contract():
+    """Serve add contract page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('add-new-contract.html', user=user_data)
+
+@app.route('/api/contracts', methods=['GET'])
+def get_contracts():
+    """Get all contracts"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM contracts ORDER BY created_at DESC')
+        contracts = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        return jsonify({'success': True, 'contracts': contracts})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/contracts', methods=['POST'])
+def add_contract_api():
+    """Add new contract"""
+    try:
+        data = request.json
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Check if a similar contract already exists (same client, overlapping dates)
+        cursor.execute('''
+            SELECT contract_id FROM contracts 
+            WHERE client_id = ? 
+            AND (
+                (starting_date <= ? AND ending_date >= ?) OR
+                (starting_date <= ? AND ending_date >= ?) OR
+                (starting_date >= ? AND ending_date <= ?)
+            )
+        ''', (
+            data.get('clientId'),
+            data.get('startingDate'), data.get('startingDate'),
+            data.get('endingDate'), data.get('endingDate'),
+            data.get('startingDate'), data.get('endingDate')
+        ))
+        
+        existing = cursor.fetchone()
+        if existing:
+            conn.close()
+            return jsonify({
+                'success': False, 
+                'message': f'A contract already exists for this client with overlapping dates: {existing["contract_id"]}'
+            }), 400
+        
+        # Generate unique contract ID
+        import random
+        max_attempts = 10
+        contract_id = None
+        
+        for _ in range(max_attempts):
+            temp_id = f"{data.get('clientId')}/{random.randint(10, 99):02d}"
+            cursor.execute('SELECT id FROM contracts WHERE contract_id = ?', (temp_id,))
+            if not cursor.fetchone():
+                contract_id = temp_id
+                break
+        
+        if not contract_id:
+            conn.close()
+            return jsonify({'success': False, 'message': 'Could not generate unique contract ID'}), 500
+        
+        cursor.execute('''
+            INSERT INTO contracts (
+                contract_id, client_id, client_name, starting_date, ending_date,
+                validity_date, billing_dates, paysheet_dates, type_of_work,
+                payment_type, wages_type, bg_amount, material_cost, machinery_cost,
+                service_desc, service_charge, contract_description, invoice_description,
+                gst_type, gst_spl, gst_spl_percent, created_by
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            contract_id, data.get('clientId'), data.get('clientName'),
+            data.get('startingDate'), data.get('endingDate'), data.get('validityDate'),
+            data.get('billingDates'), data.get('paysheetDates'), data.get('typeOfWork'),
+            data.get('paymentType'), data.get('wagesType'), data.get('bgAmount', 0),
+            data.get('materialCost', 0), data.get('machineryCost', 0),
+            data.get('serviceDesc'), data.get('serviceCharge', 0),
+            data.get('contractDescription'), data.get('invoiceDescription'),
+            data.get('gstType'), data.get('gstSpl'), data.get('gstSplPercent', 0),
+            session.get('user_id', 'system')
+        ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({'success': True, 'message': 'Contract added successfully', 'contractId': contract_id})
+    
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/contracts/<int:contract_id>', methods=['DELETE'])
+def delete_contract(contract_id):
+    """Delete contract"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('DELETE FROM contracts WHERE id = ?', (contract_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({'success': True, 'message': 'Contract deleted successfully'})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+# ==================== CLIENT ATTENDANCE ROUTES ====================
+
+@app.route('/client-attendance')
+def client_attendance():
+    """Serve client attendance page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('client-attendance.html', user=user_data)
+
+@app.route('/api/client-attendance', methods=['GET'])
+def get_client_attendance():
+    """Get all client attendance records"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM client_attendance ORDER BY created_at DESC')
+        records = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        return jsonify({'success': True, 'records': records})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/client-attendance', methods=['POST'])
+def add_client_attendance():
+    """Add client attendance record"""
+    try:
+        data = request.json
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        cursor.execute('''
+            INSERT INTO client_attendance (
+                client_id, client_name, contract_id, month, year, ot_type,
+                attendance_mode, phone_no, contact_person, created_by
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            data.get('clientId'), data.get('clientName'), data.get('contractId'),
+            data.get('month'), data.get('year'), data.get('otType'),
+            data.get('attendanceMode'), data.get('phoneNo'), data.get('contactPerson'),
+            session.get('user_id', 'system')
+        ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({'success': True, 'message': 'Client attendance saved successfully'})
+    
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+# ==================== LICENSE ROUTES ====================
+
+@app.route('/licenses')
+def licenses():
+    """Serve licenses page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('license.html', user=user_data)
+
+@app.route('/add-license')
+def add_license():
+    """Serve add license page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('add-license.html', user=user_data)
+
+@app.route('/api/licenses', methods=['GET'])
+def get_licenses():
+    """Get all licenses"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM licenses ORDER BY created_at DESC')
+        licenses = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        return jsonify({'success': True, 'licenses': licenses})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/licenses', methods=['POST'])
+def add_license_api():
+    """Add new license"""
+    try:
+        data = request.json
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Check for duplicate license (same client + overlapping dates)
+        cursor.execute('''
+            SELECT license_no FROM licenses 
+            WHERE client_id = ? 
+            AND (
+                (start_date <= ? AND end_date >= ?) OR
+                (start_date <= ? AND end_date >= ?) OR
+                (start_date >= ? AND end_date <= ?)
+            )
+        ''', (
+            data.get('clientId'),
+            data.get('startDate'), data.get('startDate'),
+            data.get('endDate'), data.get('endDate'),
+            data.get('startDate'), data.get('endDate')
+        ))
+        
+        existing = cursor.fetchone()
+        if existing:
+            conn.close()
+            return jsonify({
+                'success': False, 
+                'message': f'A license already exists for this client with overlapping dates: {existing["license_no"]}'
+            }), 400
+        
+        cursor.execute('''
+            INSERT INTO licenses (
+                license_no, client_id, client_name, location, start_date, end_date, created_by
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            data.get('licenseNo'), data.get('clientId'), data.get('clientName'),
+            data.get('location'), data.get('startDate'), data.get('endDate'),
+            session.get('user_id', 'system')
+        ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({'success': True, 'message': 'License added successfully'})
+    
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/licenses/<int:license_id>', methods=['DELETE'])
+def delete_license(license_id):
+    """Delete license"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('DELETE FROM licenses WHERE id = ?', (license_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({'success': True, 'message': 'License deleted successfully'})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+# ==================== BILLING ROUTES ====================
+
+@app.route('/billing')
+def billing():
+    """Serve billing page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('billing.html', user=user_data)
+
+@app.route('/api/billing', methods=['GET'])
+def get_billing():
+    """Get all billing records"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM billing ORDER BY created_at DESC')
+        records = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        return jsonify({'success': True, 'records': records})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/invoice/<bill_no>')
+def view_invoice(bill_no):
+    """View invoice by bill number"""
+    try:
+        # For now, create invoice from form data passed via session or query params
+        # In production, this would fetch from database
+        invoice_data = {
+            'bill_no': bill_no,
+            'client_id': request.args.get('client_id', ''),
+            'client_name': request.args.get('client_name', ''),
+            'month': request.args.get('month', ''),
+            'year': request.args.get('year', ''),
+            'bill_date': request.args.get('bill_date', ''),
+            'to_date': request.args.get('to_date', ''),
+            'po_no': request.args.get('po_no', ''),
+            'jp_code': request.args.get('jp_code', ''),
+            'nature_of_supply': request.args.get('nature_of_supply', ''),
+            'place_of_supply': request.args.get('place_of_supply', ''),
+            'total_amount': request.args.get('total_amount', '0'),
+            'gstin': request.args.get('gstin', '')
+        }
+        
+        return render_template('invoice.html', invoice=invoice_data)
+    except Exception as e:
+        return f"Error generating invoice: {str(e)}", 500
+
+@app.route('/api/billing', methods=['POST'])
+def generate_billing():
+    """Generate billing/invoice"""
+    try:
+        data = request.json
+        
+        # Generate bill number
+        import random
+        bill_no = f"INV{random.randint(10000, 99999)}"
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        cursor.execute('''
+            INSERT INTO billing (
+                bill_no, client_id, client_name, month, year, bill_type,
+                bill_date, to_date, po_no, jp_code, nature_of_supply,
+                place_of_supply, total_amount, created_by
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            bill_no, data.get('clientId'), data.get('clientName'),
+            data.get('month'), data.get('year'), data.get('billType'),
+            data.get('billDate'), data.get('toDate'), data.get('poNo'),
+            data.get('jpCode'), data.get('natureOfSupply'), data.get('placeOfSupply'),
+            data.get('totalAmount', 0), session.get('user_id', 'system')
+        ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({'success': True, 'message': 'Bill generated successfully', 'billNo': bill_no})
+    
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+# ==================== RECEIPTS ROUTES ====================
+
+@app.route('/receipts')
+def receipts():
+    """Serve receipts page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('add-receipt.html', user=user_data)
+
+@app.route('/api/receipts', methods=['GET'])
+def get_receipts():
+    """Get all receipts"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM receipts ORDER BY created_at DESC')
+        receipts = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        return jsonify({'success': True, 'receipts': receipts})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/receipts', methods=['POST'])
+def add_receipt():
+    """Add new receipt"""
+    try:
+        data = request.json
+        
+        # Generate receipt number
+        import random
+        receipt_no = f"REC{random.randint(10000, 99999)}"
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        cursor.execute('''
+            INSERT INTO receipts (
+                receipt_no, client_id, client_name, amount, received_mode,
+                received_date, dd_cheque_no, dd_cheque_date, bank_name,
+                extra_amount, created_by
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            receipt_no, data.get('clientId'), data.get('clientName'),
+            data.get('amount'), data.get('receivedMode'), data.get('receivedDate'),
+            data.get('ddChequeNo'), data.get('ddChequeDate'), data.get('bankName'),
+            data.get('extraAmount', 0), session.get('user_id', 'system')
+        ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({'success': True, 'message': 'Receipt added successfully', 'receiptNo': receipt_no})
+    
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/receipts/<int:receipt_id>', methods=['DELETE'])
+def delete_receipt(receipt_id):
+    """Delete receipt"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('DELETE FROM receipts WHERE id = ?', (receipt_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({'success': True, 'message': 'Receipt deleted successfully'})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+# ==================== INVENTORY ROUTES ====================
+
+@app.route('/inventory')
+def inventory():
+    """Serve inventory main page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('inventory.html', user=user_data)
+
+@app.route('/inventory/add-item')
+def inventory_add_item():
+    """Serve add inventory item page"""
+    user_data = {
+        'first_name': session.get('first_name', 'User'),
+        'last_name': session.get('last_name', ''),
+        'email': session.get('email', ''),
+        'role': session.get('role', 'User')
+    }
+    return render_template('inv-addnewitem.html', user=user_data)
+
+@app.route('/api/inventory/items', methods=['GET'])
+def get_inventory_items():
+    """Get all inventory items"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM inventory_items ORDER BY created_at DESC')
+        items = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        return jsonify({'success': True, 'items': items})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/inventory/items', methods=['POST'])
+def add_inventory_item():
+    """Add new inventory item"""
+    try:
+        data = request.json
+        print(f"Received data: {data}")  # Debug log
+        
+        # Generate item ID (U + 3 digits)
+        import random
+        item_id = f"U{random.randint(100, 999):03d}"
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        # Check if item ID already exists
+        cursor.execute('SELECT id FROM inventory_items WHERE item_id = ?', (item_id,))
+        if cursor.fetchone():
+            # Generate new ID if exists
+            item_id = f"U{random.randint(100, 999):03d}"
+        
+        cursor.execute('''
+            INSERT INTO inventory_items (
+                item_id, item_name, brand, category, hsn_number, 
+                gst_percent, unit, description, created_by
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            item_id, data.get('itemName'), data.get('brand'),
+            data.get('category'), data.get('hsnNumber'), data.get('gstPercent', 0),
+            data.get('unit'), data.get('description'),
+            session.get('user_id', 'system')
+        ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({'success': True, 'message': 'Item added successfully', 'itemId': item_id})
+    
+    except Exception as e:
+        print(f"Error in add_inventory_item: {str(e)}")  # Debug log
+        import traceback
+        traceback.print_exc()  # Print full stack trace
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/inventory/items/<int:item_id>', methods=['DELETE'])
+def delete_inventory_item(item_id):
+    """Delete inventory item"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('DELETE FROM inventory_items WHERE id = ?', (item_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({'success': True, 'message': 'Item deleted successfully'})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
 if __name__ == '__main__':
     print("Initializing database...")
     init_db()
     print("\nStarting Flask server...")
     print("Access the application at: http://localhost:5000")
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    
+    # Get port from environment variable (for deployment platforms)
+    port = int(os.environ.get('PORT', 5000))
+    
+    # Set debug based on environment
+    debug_mode = os.environ.get('FLASK_ENV') != 'production'
+    
+    app.run(debug=debug_mode, host='0.0.0.0', port=port)

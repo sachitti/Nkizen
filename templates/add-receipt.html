@@ -59,7 +59,7 @@
               <li> <a class="see-all" href="javascript:void(0);">See all notifications<i class="fa fa-angle-right"></i> </a> </li>
             </ul>
           </li>
-          <li><span class="text-muted m-2"> Damodhar Reddy, Admin</span> </li>
+          <li><span class="text-muted m-2"> {{ user.first_name }} {{ user.last_name }}, {{ user.role }}</span> </li>
           <li class="nav-item dropdown hidden-caret"> <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
             <div class="avatar-sm"> <img src="images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
             </a>
@@ -74,7 +74,7 @@
                       <a href="profile.html" class="btn btn-xs btn-warning btn-sm">View Profile</a> </div>
                   </div>
                 </li>
-                <li>
+               <li>
                   <div class="dropdown-divider"></div>
                   <a class="dropdown-item" href="companyinfo.html"><i class="fa fa-building"></i> Company Info</a>
                     <div class="dropdown-divider"></div>
@@ -105,7 +105,7 @@
             <div class="collapse " id="base">
               <ul class="nav nav-collapse">
                 <li > <a href="emp-details.html"> <span class="sub-item">Employees Details </span> </a> </li>
-                <li > <a href="attendance.html"> <span class="sub-item">Attendence </span> </a> </li>
+                <li > <a href="client-attendance.html"> <span class="sub-item">Attendence </span> </a> </li>
                 <li > <a href="loans.html"> <span class="sub-item">Loans</span> </a> </li>
                 <li > <a href="payslip.html"> <span class="sub-item">Payslip</span> </a> </li>
               </ul>
@@ -116,12 +116,12 @@
             <span class="caret"></span> </a>
             <div class="collapse show" id="sidebarLayouts">
               <ul class="nav nav-collapse">
-                <li > <a href="client-details.html"> <span class="sub-item">Client Details</span> </a> </li>
-                <li> <a href="contract.html"> <span class="sub-item">Contracts</span> </a> </li>
-                <li  class="active"> <a href="license.html"> <span class="sub-item">License</span> </a> </li>
-                <li> <a href="client-attendance.html"> <span class="sub-item">Attendance</span> </a> </li>
-                <li> <a href="billing.html"> <span class="sub-item">Billing</span> </a> </li>
-                <li> <a href="receipt.html"> <span class="sub-item">Receipts</span> </a> </li>
+               <li > <a href="/client-details"> <span class="sub-item">Client Details</span> </a> </li>
+                <li> <a href="/contracts"> <span class="sub-item">Contracts</span> </a> </li>
+                <li  > <a href="/licenses"> <span class="sub-item">License</span> </a> </li>
+                <li > <a href="/client-attendance"> <span class="sub-item">Attendance</span> </a> </li>
+                <li> <a href="/billing"> <span class="sub-item">Billing</span> </a> </li>
+                <li  class="active"> <a href="/receipts"> <span class="sub-item">Receipts</span> </a> </li>
               </ul>
             </div>
           </li>
@@ -133,11 +133,12 @@
             <span class="caret"></span> </a>
             <div class="collapse" id="tables">
               <ul class="nav nav-collapse">
-                <li> <a href="emp-report.html"> <span class="sub-item">Employee</span> </a> </li>
-                <li> <a href="client-report.html"> <span class="sub-item">Clients</span> </a> </li>
+                 <li> <a href="emp-report.html"> <span class="sub-item">Employee</span> </a> </li>
+              <li> <a href="client-report.html"> <span class="sub-item">Clients</span> </a> </li>
               </ul>
             </div>
           </li>
+          
           <li class="nav-item"><a href="settings-branches.html"><i class="fa fa-building"></i>
           <p>Branches </p>
           </a> </li>
@@ -149,63 +150,94 @@
   <div class="main-panel">
     <div class="content">
       <div class="page-inner mt--2">
-        <div class="panel-header">
-          <div class="page-header">
-            <h4 class="page-title">Add Licenses</h4>
-          </div>
+         <div class="panel-header">
+        <div class="page-header">
+         <h4 class="page-title">Add  Receipt</h4>
+         
+          
         </div>
+      </div>
         <div class="row">
           <div class="col-md-12">
             <div class="card full-height">
-              <div class="card-body">
-                <div class="row">
-                  <div class="col-md-6 col-lg-3">
-                    <div class="form-group">
-                      <label>Client ID</label>
-                      <select name="ddlClientID" id="ddlClientID" tabindex="" class="form-control form-control-sm">
-                        <option value="-Select-">-Select-</option>
-                        <option value=""> ESS0001 </option>
-                        <option value="">ESS0002</option>
-                        <option value="">ESS0003</option>
-                      </select>
+            <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 col-lg-3">
+  <div class="form-group">
+    <label>Client ID</label>
+   <select name="ddlClientID" id="ddlClientID" tabindex="" class="form-control form-control-sm">
+	<option value="">-Select-</option>
+</select>
+  </div>
+  
+  <div class="form-group">
+    <label>Amount <span class="txt-red">*</span></label>
+   <input name="txtAmount" type="number" step="0.01" id="txtAmount" tabindex="" class="form-control form-control-sm" required>
+  </div>
+  
+  <div class="form-group">
+    <label>Bank Name </label>
+  <input name="txtbankname" type="text" id="txtbankname" tabindex="" class="form-control form-control-sm">
+  </div>
+  </div>
+  
+  <div class="col-md-6 col-lg-3">
+  <div class="form-group">
+    <label>Client Name</label>
+     <select name="ddlClientName" id="ddlClientName" tabindex="" class="form-control form-control-sm">
+	<option value="">-Select-</option>
+</select>
+  </div>
+  
+  <div class="form-group">
+    <label>Received Mode <span class="txt-red">*</span></label>
+    <select name="ddlReciveMode" id="ddlReciveMode" tabindex="" class="form-control form-control-sm">
+	<option value="--Select--">--Select--</option>
+	<option value="Cash">Cash</option>
+	<option value="DD">DD</option>
+	<option value="Cheque">Cheque</option>
+	<option value="NEFT/RTGS">NEFT/RTGS</option>
+
+</select>
+  </div>
+  
+  <div class="form-group">
+    <label>Extra Amount</label>
+   <input name="txtextraAmount" type="text" readonly="readonly" id="txtextraAmount" tabindex="" class="form-control form-control-sm">
+  </div>
+  </div>
+  
+  <div class="col-md-6 col-lg-3">
+   <div class="form-group">
+                      <label>Receipt No</label>
+                    <input name="txtRecieptNo" type="text" id="txtRecieptNo" readonly tabindex="" class="form-control form-control-sm" placeholder="Auto-generated">
                     </div>
                     <div class="form-group">
-                      <label>License Start Date<span class="txt-red">*</span></label>
-                      <input id="txtLicStart" name="txtLicStart" type="date" tabindex="" class="form-control form-control-sm">
+                      <label>DD (Or) Cheque No </label>
+                    <input name="txtddorcheckno" type="text" id="txtddorcheckno" tabindex="" class="form-control form-control-sm">
                     </div>
+  </div>
+   <div class="col-md-6 col-lg-3">
+  <div class="form-group">
+                    <label>Received Date <span class="txt-red">*</span></label>
+                    <input id="recDate" name="redDate" type="date" tabindex="" class="form-control form-control-sm">
                   </div>
-                  <div class="col-md-6 col-lg-3">
-                    <div class="form-group">
-                      <label>Client Name</label>
-                      <select name="ddlClientName" id="ddlClientName" tabindex="" class="form-control form-control-sm">
-                        <option value="-Select-">-Select-</option>
-                        <option value=""> LEE PHARMA LTD, </option>
-                        <option value="">Gati -VIJYAWADA</option>
-                        <option value="">Spansules -GAJULARAMRAM</option>
-                        <option value="">ACME Toolings</option>
-                      </select>
+                  
+                  <div class="form-group">
+                      <label>DD (or) Cheque Date:</label>
+                    <input id="ddDate" name="ddDate" type="date" tabindex="" class="form-control form-control-sm">
                     </div>
-                    <div class="form-group">
-                      <label>License End Date<span class="txt-red">*</span></label>
-                      <input id="txtLicEnd" name="txtLicEnd" type="date" tabindex="" class="form-control form-control-sm">
-                    </div>
-                  </div>
-                  <div class="col-md-6 col-lg-3">
-                    <div class="form-group">
-                      <label>License No <span class="txt-red">*</span></label>
-                      <input name="txtLicenseNo" type="text" id="txtLicenseNo" tabindex="" class="form-control form-control-sm">
-                    </div>
-                  </div>
-                  <div class="col-md-6 col-lg-3">
-                    <div class="form-group">
-                      <label>Location Of License Office<span class="txt-red">*</span></label>
-                      <input name="txtLicOffLoc" type="text" id="txtLicOffLoc" tabindex="" class="form-control form-control-sm">
-                    </div>
-                  </div>
-                </div>
-                <div class="ml-md-auto py-2 py-md-0 pull-right"> <a href="#" id="" target="_self" class="btn btn-info btn-sm"><i class="fas fa-save"></i> Save </a> <a href="#" id="" target="_self" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</a> </div>
-              </div>
-            </div>
+   </div>
+  
+  </div>
+  
+  <div class="ml-md-auto py-2 py-md-0 pull-right"> 
+    <button type="button" id="btnSave" class="btn btn-success btn-sm"><i class="fas fa-save"></i> Save</button> 
+    <button type="button" id="btnCancel" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</button> 
+  </div>
+  
+  
+            </div></div>
           </div>
         </div>
       </div>
@@ -223,59 +255,125 @@
     </footer>
   </div>
 </div>
-<script src="js/jquery.3.2.1.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/jquery-ui.min.js"></script>
-<script src="js/jquery.scrollbar.min.js"></script>
-<script src="js/layout.min.js"></script>
-<script src="js/datatables.min.js"></script>
-<script >
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/jquery-ui.min.js"></script>
+<script src="/js/jquery.scrollbar.min.js"></script>
+<script src="/js/layout.min.js"></script>
+<script src="/js/datatables.min.js"></script>
+<script>
 $(document).ready(function() {
-$('#basic-datatables').DataTable({
-});
-
-$('#multi-filter-select').DataTable( {
-"pageLength": 5,
-initComplete: function () {
-this.api().columns().every( function () {
-var column = this;
-var select = $('<select class="form-control"><option value=""></option></select>')
-.appendTo( $(column.footer()).empty() )
-.on( 'change', function () {
-var val = $.fn.dataTable.util.escapeRegex(
-$(this).val()
-);
-
-column
-.search( val ? '^'+val+'$' : '', true, false )
-.draw();
-} );
-
-column.data().unique().sort().each( function ( d, j ) {
-select.append( '<option value="'+d+'">'+d+'</option>' )
-} );
-} );
-}
-});
-
-// Add Row
-$('#add-row').DataTable({
-"pageLength": 5,
-});
-
-var action = '<td> <div class="form-button-action"> <button type="button" data-toggle="tooltip" title="" class="btn btn-link btn-primary btn-lg" data-original-title="Edit Task"> <i class="fa fa-edit"></i> </button> <button type="button" data-toggle="tooltip" title="" class="btn btn-link btn-danger" data-original-title="Remove"> <i class="fa fa-times"></i> </button> </div> </td>';
-
-$('#addRowButton').click(function() {
-$('#add-row').dataTable().fnAddData([
-$("#addName").val(),
-$("#addPosition").val(),
-$("#addOffice").val(),
-action
-]);
-$('#addRowModal').modal('hide');
-
-});
+    // Load clients dynamically
+    loadClients();
+    
+    // Auto-generate receipt number
+    generateReceiptNo();
+    
+    function loadClients() {
+        $.ajax({
+            url: '/api/clients',
+            method: 'GET',
+            success: function(response) {
+                if (response.success && response.clients) {
+                    $('#ddlClientID, #ddlClientName').empty().append('<option value="">-Select-</option>');
+                    response.clients.forEach(function(client) {
+                        $('#ddlClientID').append('<option value="' + client.client_id + '" data-name="' + client.client_name + '">' + client.client_id + '</option>');
+                        $('#ddlClientName').append('<option value="' + client.client_name + '" data-id="' + client.client_id + '">' + client.client_name + '</option>');
+                    });
+                }
+            },
+            error: function() {
+                console.error('Error loading clients');
+            }
+        });
+    }
+    
+    function generateReceiptNo() {
+        const receiptNo = 'REC' + String(Math.floor(Math.random() * 90000) + 10000);
+        $('#txtRecieptNo').val(receiptNo);
+    }
+    
+    $('#ddlClientID').on('change', function() {
+        const clientId = $(this).val();
+        const clientName = $(this).find('option:selected').data('name');
+        $('#ddlClientName').val(clientName);
+    });
+    
+    $('#ddlClientName').on('change', function() {
+        const clientName = $(this).val();
+        const clientId = $(this).find('option:selected').data('id');
+        $('#ddlClientID').val(clientId);
+    });
+    
+    $('#btnSave').on('click', function() {
+        const receiptData = {
+            receiptNo: $('#txtRecieptNo').val(),
+            clientId: $('#ddlClientID').val(),
+            clientName: $('#ddlClientName').val(),
+            amount: $('#txtAmount').val(),
+            receivedMode: $('#ddlReciveMode').val(),
+            receivedDate: $('#recDate').val(),
+            ddChequeNo: $('#txtddorcheckno').val(),
+            ddChequeDate: $('#ddDate').val(),
+            bankName: $('#txtbankname').val(),
+            extraAmount: $('#txtextraAmount').val() || 0
+        };
+        
+        if (!receiptData.clientId) {
+            alert('Please select a client');
+            return;
+        }
+        
+        if (!receiptData.amount || receiptData.amount <= 0) {
+            alert('Please enter a valid amount');
+            return;
+        }
+        
+        if (!receiptData.receivedMode || receiptData.receivedMode === '--Select--') {
+            alert('Please select received mode');
+            return;
+        }
+        
+        if (!receiptData.receivedDate) {
+            alert('Please select received date');
+            return;
+        }
+        
+        $.ajax({
+            url: '/api/receipts',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(receiptData),
+            success: function(response) {
+                if (response.success) {
+                    alert('Receipt saved successfully!\nReceipt No: ' + receiptData.receiptNo);
+                    clearForm();
+                    generateReceiptNo();
+                } else {
+                    alert('Error: ' + response.message);
+                }
+            },
+            error: function(xhr) {
+                const response = xhr.responseJSON;
+                alert('Error: ' + (response && response.message ? response.message : 'Error saving receipt'));
+            }
+        });
+    });
+    
+    $('#btnCancel').on('click', function() {
+        if (confirm('Are you sure you want to cancel?')) {
+            clearForm();
+            generateReceiptNo();
+        }
+    });
+    
+    function clearForm() {
+        $('#ddlClientID, #ddlClientName, #ddlReciveMode').val('');
+        $('#txtAmount, #txtddorcheckno, #txtbankname, #txtextraAmount').val('');
+        $('#recDate, #ddDate').val('');
+    }
 });
 </script>
+
 </body>
 </html>

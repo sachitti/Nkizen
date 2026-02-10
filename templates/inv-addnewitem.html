@@ -4,16 +4,16 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <title>Nkaizen Consulting Services</title>
 <meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
-<link rel="shortcut icon" href="images/favicon.ico">
-<link rel="stylesheet" href="css/bootstrap.min.css">
-<link rel="stylesheet" href="css/layout.min.css">
-<link rel="stylesheet" href="css/fonts.min.css">
+<link rel="shortcut icon" href="/images/favicon.ico">
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/layout.min.css">
+<link rel="stylesheet" href="/css/fonts.min.css">
 </head>
 <body>
 <div class="wrapper">
   <!-- Header -->
   <div class="main-header">
-    <div class="logo-header" data-background-color="white"> <a href="index.html" class="logo"> <img src="images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> </a>
+    <div class="logo-header" data-background-color="white"> <a href="/dashboard" class="logo"> <img src="/images/nk-logo-sm.png" alt="navbar brand" class="navbar-brand"> </a>
       <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"> <i class="icon-menu"></i> </span> </button>
       <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
       <div class="nav-toggle">
@@ -59,7 +59,7 @@
               <li> <a class="see-all" href="javascript:void(0);">See all notifications<i class="fa fa-angle-right"></i> </a> </li>
             </ul>
           </li>
-          <li><span class="text-muted m-2"> Damodhar Reddy, Admin</span> </li>
+          <li><span class="text-muted m-2"> {{ user.first_name }} {{ user.last_name }}, {{ user.role }}</span> </li>
           <li class="nav-item dropdown hidden-caret"> <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
             <div class="avatar-sm"> <img src="images/profile.png" alt="..." class="avatar-img rounded-circle"> </div>
             </a>
@@ -96,7 +96,7 @@
     <div class="sidebar-wrapper scrollbar scrollbar-inner">
       <div class="sidebar-content">
         <ul class="nav nav-primary">
-          <li class="nav-item "><a href="dashboard.html"><i class="fas fa-chart-line"></i>
+          <li class="nav-item "><a href="/dashboard"><i class="fas fa-chart-line"></i>
             <p>Dashboard</p>
             </a> </li>
           <li class="nav-item "> <a data-toggle="collapse" href="#base"> <i class="fas fa-layer-group"></i>
@@ -125,7 +125,7 @@
               </ul>
             </div>
           </li>
-          <li class="nav-item active"><a href="inventory.html"><i class="fa fa-list-alt"></i>
+          <li class="nav-item active"><a href="/inventory"><i class="fa fa-list-alt"></i>
             <p>Inventroy</p>
             </a> </li>
           <li class="nav-item"> <a data-toggle="collapse" href="#tables"> <i class="fas fa-file-pdf"></i>
@@ -227,7 +227,10 @@
                     </div>
                   </div>
                 </div>
-                <div class="ml-md-auto py-2 py-md-0 pull-right"> <a href="#" id="" target="_self" class="btn btn-info btn-sm"><i class="fas fa-save"></i> Save </a> <a href="#" id="" target="_self" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</a> </div>
+                <div class="ml-md-auto py-2 py-md-0 pull-right"> 
+                  <a href="#" id="btnSaveItem" class="btn btn-info btn-sm"><i class="fas fa-save"></i> Save </a> 
+                  <a href="/inventory" id="btnCancel" class="btn btn-danger btn-sm"><i class="fas fa-times"></i> Cancel</a> 
+                </div>
               </div>
             </div>
           </div>
@@ -247,58 +250,104 @@
     </footer>
   </div>
 </div>
-<script src="js/jquery.3.2.1.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/jquery-ui.min.js"></script>
-<script src="js/jquery.scrollbar.min.js"></script>
-<script src="js/layout.min.js"></script>
-<script src="js/datatables.min.js"></script>
-<script >
+<script src="/js/jquery.3.2.1.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/jquery-ui.min.js"></script>
+<script src="/js/jquery.scrollbar.min.js"></script>
+<script src="/js/layout.min.js"></script>
+<script src="/js/datatables.min.js"></script>
+<script>
 $(document).ready(function() {
-$('#basic-datatables').DataTable({
-});
-
-$('#multi-filter-select').DataTable( {
-"pageLength": 5,
-initComplete: function () {
-this.api().columns().every( function () {
-var column = this;
-var select = $('<select class="form-control"><option value=""></option></select>')
-.appendTo( $(column.footer()).empty() )
-.on( 'change', function () {
-var val = $.fn.dataTable.util.escapeRegex(
-$(this).val()
-);
-
-column
-.search( val ? '^'+val+'$' : '', true, false )
-.draw();
-} );
-
-column.data().unique().sort().each( function ( d, j ) {
-select.append( '<option value="'+d+'">'+d+'</option>' )
-} );
-} );
-}
-});
-
-// Add Row
-$('#add-row').DataTable({
-"pageLength": 5,
-});
-
-var action = '<td> <div class="form-button-action"> <button type="button" data-toggle="tooltip" title="" class="btn btn-link btn-primary btn-lg" data-original-title="Edit Task"> <i class="fa fa-edit"></i> </button> <button type="button" data-toggle="tooltip" title="" class="btn btn-link btn-danger" data-original-title="Remove"> <i class="fa fa-times"></i> </button> </div> </td>';
-
-$('#addRowButton').click(function() {
-$('#add-row').dataTable().fnAddData([
-$("#addName").val(),
-$("#addPosition").val(),
-$("#addOffice").val(),
-action
-]);
-$('#addRowModal').modal('hide');
-
-});
+  // Auto-generate Item ID on page load
+  generateItemId();
+  
+  // Save button click handler
+  $('#btnSaveItem').click(function(e) {
+    e.preventDefault();
+    
+    // Get form values
+    const itemData = {
+      itemName: $('#txtitemname').val().trim(),
+      brand: $('#txtmy').val().trim(),
+      category: $('#ddlCategory').val(),
+      hsnNumber: $('#txtHSNNumber').val().trim(),
+      gstPercent: $('#ddlGSTPer').val(),
+      unit: $('#ddlmesure').val(),
+      buyingPrice: $('#txtprice').val().trim(),
+      sellingPrice: $('#txtsellingprice').val().trim(),
+      minQuantity: $('#txtmq').val().trim(),
+      description: ''
+    };
+    
+    // Validate required fields
+    if (!itemData.itemName) {
+      alert('Please enter Item Name');
+      $('#txtitemname').focus();
+      return;
+    }
+    
+    if (itemData.unit === '--Select--') {
+      alert('Please select Units of Measure');
+      $('#ddlmesure').focus();
+      return;
+    }
+    
+    if (!itemData.gstPercent || itemData.gstPercent === '0') {
+      alert('Please select GST percentage');
+      $('#ddlGSTPer').focus();
+      return;
+    }
+    
+    // Save to database
+    $.ajax({
+      url: '/api/inventory/items',
+      method: 'POST',
+      contentType: 'application/json',
+      data: JSON.stringify(itemData),
+      success: function(response) {
+        if (response.success) {
+          alert('Item saved successfully!');
+          window.location.href = '/inventory';
+        } else {
+          alert('Error: ' + response.message);
+        }
+      },
+      error: function(xhr, status, error) {
+        alert('Error saving item: ' + error);
+      }
+    });
+  });
+  
+  // Function to generate Item ID
+  function generateItemId() {
+    $.ajax({
+      url: '/api/inventory/items',
+      method: 'GET',
+      success: function(response) {
+        if (response.success) {
+          const items = response.items;
+          let maxId = 0;
+          
+          // Find the highest item number
+          items.forEach(function(item) {
+            if (item.item_id && item.item_id.startsWith('U')) {
+              const num = parseInt(item.item_id.substring(1));
+              if (num > maxId) {
+                maxId = num;
+              }
+            }
+          });
+          
+          // Generate new ID
+          const newId = 'U' + String(maxId + 1).padStart(3, '0');
+          $('#txtitemid').val(newId);
+        }
+      },
+      error: function() {
+        $('#txtitemid').val('U001');
+      }
+    });
+  }
 });
 </script>
 </body>
