@@ -96,3 +96,79 @@ def receipts():
         'role': session.get('role', 'User')
     }
     return render_template('receipt.html', user=user_data)
+
+
+# API Routes
+@clients_bp.route('/api/clients', methods=['GET'])
+def get_clients():
+    """Get all clients"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM clients ORDER BY created_at DESC')
+        clients = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        return jsonify({'success': True, 'clients': clients})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@clients_bp.route('/api/clients', methods=['POST'])
+def add_client_api():
+    """Add new client"""
+    try:
+        import random
+        data = request.json
+        
+        # Generate client ID (ESS + 4 random digits)
+        client_id = f"ESS{random.randint(1000, 9999):04d}"
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        cursor.execute('''
+            INSERT INTO clients (
+                client_id, client_name, short_name, contact_person, person_designation,
+                phone_numbers, email_id, cc, our_gstin, billing_line1, billing_line2,
+                billing_line3, state, state_code, gstin_unique_id, ship_to_line1,
+                ship_to_line2, ship_to_line3, ship_to_state, ship_to_state_code,
+                ship_to_gstin, pt_state, lwf_state, buyers_order_no, esi_branch,
+                location, bank_name, bank_branch, city, created_by
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (
+            client_id, data.get('clientName'), data.get('shortName'),
+            data.get('contactPerson'), data.get('personDesignation'),
+            data.get('phoneNumbers'), data.get('emailId'), data.get('cc'),
+            data.get('ourGstin'), data.get('billingLine1'), data.get('billingLine2'),
+            data.get('billingLine3'), data.get('state'), data.get('stateCode'),
+            data.get('gstinUniqueId'), data.get('shipToLine1'), data.get('shipToLine2'),
+            data.get('shipToLine3'), data.get('shipToState'), data.get('shipToStateCode'),
+            data.get('shipToGstin'), data.get('ptState'), data.get('lwfState'),
+            data.get('buyersOrderNo'), data.get('esiBranch'), data.get('location'),
+            data.get('bankName'), data.get('bankBranch'), data.get('city'),
+            session.get('user_id', 'system')
+        ))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({'success': True, 'message': 'Client added successfully', 'clientId': client_id})
+    
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@clients_bp.route('/api/clients/<int:client_id>', methods=['DELETE'])
+def delete_client(client_id):
+    """Delete client"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute('DELETE FROM clients WHERE id = ?', (client_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({'success': True, 'message': 'Client deleted successfully'})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+# Import and register additional client API routes
+from routes.clients_apis import register_client_apis
+register_client_apis(clients_bp)

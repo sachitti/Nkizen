@@ -36,3 +36,7 @@ def inventory():
         'role': session.get('role', 'User')
     }
     return render_template('inventory.html', user=user_data)
+
+# Import and register all inventory API routes
+from routes.inventory_apis import register_inventory_apis
+register_inventory_apis(inventory_bp)
